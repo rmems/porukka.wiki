@@ -7,13 +7,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/state.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/state.rs)
-- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/status.rs)
-- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/watchlist.py)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+- [crates/wh-core/src/state.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/state.rs)
+- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/status.rs)
+- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/watchlist.py)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
 </details>
 
+# Durable Job State Tracking
 
 Durable Job State Tracking is a core system within the `worktrees-hives` project designed to persist the lifecycle and metadata of coding agent jobs. The system ensures that information regarding worktree locations, git branches, process states, and CI status remains consistent across restarts and multiple execution cycles. It employs a hybrid architecture where Rust provides hard safety and atomic persistence for high-performance needs, while Python handles high-level orchestration policy and complex job categorization.
 
@@ -151,12 +152,6 @@ Sources: [crates/wh-core/src/status.rs:113-146](https://github.com/rmems/worktre
 ## Summary
 Durable Job State Tracking provides the foundation for agent reliability within `worktrees-hives`. By using atomic JSON persistence and a dual-layer architecture (Rust for hard safety/process state and Python for orchestration policy), the project ensures coding agents remain isolated, sandboxed, and compliant with safety guardrails such as the fix-commit budget.
 Sources: [AGENTS.md:120-137](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [python/src/worktrees_hives/watchlist.py:17-23](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/watchlist.py)
-
-## Related
-
-- [Active Job Watchlist](Active-Job-Watchlist)
-- [Runtime Paths and Data Dirs](Runtime-Paths-and-Data-Dirs)
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 
 ---
 

@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/attribution.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/attribution.py)
-- [python/tests/test_attribution.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_attribution.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/attribution.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/attribution.py)
+- [python/tests/test_attribution.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_attribution.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
 </details>
 
+# Agent Attribution Logging
 
 Agent Attribution Logging is a critical transparency mechanism within the `worktrees-hives` project that ensures every automated interaction with a Pull Request (PR) is clearly identified. Its primary purpose is to identify which automation stack or agent platform performed an action and, when a code fix is involved, to provide a direct link to the specific commit SHA that landed the change.
 
@@ -128,12 +129,6 @@ Sources: [python/src/worktrees_hives/babysit.py:448-467](https://github.com/rmem
 
 Agent Attribution Logging is the primary tool for maintaining visibility into automated workflows. By standardizing how agents identify themselves and their work (via commit SHAs), the `worktrees-hives` project ensures that all automated actions are traceable, auditable, and easily distinguishable from human contributions within the GitHub and project tracking environments.
 Sources: [REVIEW.md:124-128](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md), [AGENTS.md:85-88](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [PR Babysitting Loop](PR-Babysitting-Loop)
-- [Agent Skills and Integration](Agent-Skills-and-Integration)
-- [Code Review Guidelines](Code-Review-Guidelines)
 
 ---
 

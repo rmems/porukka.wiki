@@ -7,17 +7,18 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/pyproject.toml](https://github.com/rmems/worktree-hive/blob/main/python/pyproject.toml)
-- [python/tests/test_issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_issue_to_pr.py)
-- [python/tests/test_babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_babysit.py)
-- [python/tests/test_discover.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_discover.py)
-- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_watchlist.py)
-- [python/tests/test_bridge.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_bridge.py)
-- [python/tests/test_ci_taxonomy.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_ci_taxonomy.py)
-- [python/tests/test_claim.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_claim.py)
+- [python/pyproject.toml](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/pyproject.toml)
+- [python/tests/test_issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_issue_to_pr.py)
+- [python/tests/test_babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_babysit.py)
+- [python/tests/test_discover.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_discover.py)
+- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_watchlist.py)
+- [python/tests/test_bridge.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_bridge.py)
+- [python/tests/test_ci_taxonomy.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_ci_taxonomy.py)
+- [python/tests/test_claim.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_claim.py)
 
 </details>
 
+# Python Testing Suite
 
 The Python Testing Suite for `worktrees-hives` provides a robust validation framework for the project's orchestration logic. It ensures that the high-level policies—including repository discovery, PR babysitting, and issue-to-PR workflows—behave correctly while maintaining strict safety invariants. The suite is built using `pytest` and relies heavily on mocking to simulate interactions with the GitHub CLI (`gh`), Git, and the Rust-based `wh` binary core.
 
@@ -136,12 +137,6 @@ Sources: [python/tests/test_discover.py:165-185](https://github.com/rmems/worktr
 | `_ensure_branch_ok()` | `test_issue_to_pr.py` | Simulates the git sequence for verifying and updating a local branch. |
 
 Sources: [python/tests/test_issue_to_pr.py:79-81](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_issue_to_pr.py), [python/tests/test_babysit.py:53-65](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_babysit.py), [python/tests/test_bridge.py:107-116](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_bridge.py)
-
-## Related
-
-- [Code Review Guidelines](Code-Review-Guidelines)
-- [CI Monitoring and Taxonomy](CI-Monitoring-and-Taxonomy)
-- [Rust Testing Gates](Rust-Testing-Gates)
 
 ---
 

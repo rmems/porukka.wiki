@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
 </details>
 
+# Absolute Safety Guardrails
 
 Absolute Safety Guardrails are a set of non-negotiable rules and enforcement mechanisms within the `worktrees-hives` project designed to prevent destructive operations and ensure human oversight. These guardrails are absolute; no agent, orchestrator, or platform override is permitted to relax them. The primary objective is to turn issues into pull requests and manage those requests while ensuring that a human remains the final decision-maker for merging code into protected branches.
 
@@ -142,12 +143,6 @@ Sources: [AGENTS.md:73-74](https://github.com/rmems/worktree-hive/blob/main/AGEN
 
 ### Summary
 The Absolute Safety Guardrails create a rigid environment where AI agents can safely contribute to a codebase without the risk of accidental history destruction or unauthorized code deployment. By combining portable skill instructions with strict Python policies and authoritative Rust binary enforcement, the system ensures that all automated actions remain sandboxed and subject to final human approval.
-
-## Related
-
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
-- [Path Sandboxing and Isolation](Path-Sandboxing-and-Isolation)
-- [Safe Subagent Prompts](Safe-Subagent-Prompts)
 
 ---
 

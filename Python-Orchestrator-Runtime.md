@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/orchestrator.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/orchestrator.py)
-- [python/src/worktrees_hives/cli.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/cli.py)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [python/src/worktrees_hives/orchestrator.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/orchestrator.py)
+- [python/src/worktrees_hives/cli.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/cli.py)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
 
 </details>
 
+# Python Orchestrator Runtime
 
 The Python Orchestrator Runtime serves as the high-level policy and coordination layer for the `worktrees-hives` project. It is responsible for discovery, partitioning work, managing the issue-to-PR and babysit lifecycles, and providing human-readable reporting. While the project is a hybrid, Python specifically owns orchestration logic that requires rapid iteration and integration with agent platform tools.
 
@@ -133,12 +134,6 @@ Sources: [README.md:76-83](https://github.com/rmems/worktree-hive/blob/main/READ
 ## Conclusion
 
 The Python Orchestrator Runtime provides the necessary flexibility for agent coordination while maintaining the project's strict safety standards. By separating high-level orchestration policy from low-level safety enforcement, the runtime allows for rapid iteration of agent skills without compromising repository integrity. The system ensures that all automated changes are isolated, capped in scope, and ultimately subject to human merge decisions.
-
-## Related
-
-- [Python Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
-- [Active Job Watchlist](Active-Job-Watchlist)
-- [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
 
 ---
 

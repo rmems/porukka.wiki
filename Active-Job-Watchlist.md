@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/watchlist.py)
-- [python/src/worktrees_hives/cli.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/cli.py)
-- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_watchlist.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [crates/wh-core/src/state.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/state.rs)
-- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/__init__.py)
+- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/watchlist.py)
+- [python/src/worktrees_hives/cli.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/cli.py)
+- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_watchlist.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [crates/wh-core/src/state.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/state.rs)
+- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/__init__.py)
 </details>
 
+# Active Job Watchlist
 
 The **Active Job Watchlist** is a persistent state management system within the Python orchestration layer of the `worktrees-hives` project. Its primary purpose is to track the lifecycle of hive jobs—ranging from issue discovery to pull request completion—across multiple check cycles. It serves as the source of truth for the Python orchestrator to determine which jobs require action, such as spawning worker agents or monitoring CI status.
 
@@ -145,12 +146,6 @@ Sources: [python/src/worktrees_hives/cli.py:39-50](https://github.com/rmems/work
 
 ## Summary
 The Active Job Watchlist is the policy-enforcement heart of the Python orchestration layer. By maintaining a durable, locked, and allowlisted state of all jobs, it enables the `worktrees-hives` project to safely babysit multiple PRs while strictly adhering to fix-budget and repository-scope constraints. It ensures that worker agents operate only within allowed boundaries and provides clear, actionable categories for the hive runtime to process.
-
-## Related
-
-- [Durable Job State Tracking](Durable-Job-State-Tracking)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
-- [PR Babysitting Loop](PR-Babysitting-Loop)
 
 ---
 

@@ -7,13 +7,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [CLAUDE.md](https://github.com/rmems/worktree-hive/blob/main/CLAUDE.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+- [CLAUDE.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/CLAUDE.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
 </details>
 
+# Beads Session Tracking
 
 Beads session tracking is a local, decentralized task management and knowledge retention system integrated into the `worktrees-hives` project. It utilizes the `bd` (beads) tool to manage the workflow context for AI agents and human contributors, ensuring that session states, issue claims, and persistent knowledge are maintained across development cycles.
 
@@ -115,12 +116,6 @@ Sources: [REVIEW.md:13-16](https://github.com/rmems/worktree-hive/blob/main/REVI
 Beads Session Tracking provides the necessary glue for decentralized agent orchestration in `worktrees-hives`. By forcing local Dolt database states to sync via Git remotes and mandating a strict session-end protocol, the system ensures that task context is never lost, even when multiple agents or human contributors move between different isolated worktrees.
 
 Sources: [CLAUDE.md:41](https://github.com/rmems/worktree-hive/blob/main/CLAUDE.md), [AGENTS.md:152](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [Code Review Guidelines](Code-Review-Guidelines)
-- [Agent Skills and Integration](Agent-Skills-and-Integration)
-- [Overview](Overview)
 
 ---
 

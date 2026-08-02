@@ -7,20 +7,21 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees\_hives/issue\_to\_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [python/src/worktrees\_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees\_hives/discover.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/discover.py)
-- [crates/wh-core/src/git\_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+- [python/src/worktrees\_hives/issue\_to\_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [python/src/worktrees\_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees\_hives/discover.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/discover.py)
+- [crates/wh-core/src/git\_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
 </details>
 
+# Issue to Pull Request Pipeline
 
 The Issue to Pull Request Pipeline is a coordinated workflow designed to transform GitHub issues into ready-to-review pull requests using isolated agent worktrees. The pipeline manages the full lifecycle from discovery and worktree allocation to branch pushing and PR creation, followed by an automated "babysitting" phase to monitor CI and resolve review threads.
 
 A core tenet of this pipeline is the **Never-Merge Safety Invariant**: the system never auto-merges pull requests, ensuring that final merge decisions remain exclusively with human operators. The architecture utilizes a Python/Rust hybrid where Rust enforces hard safety boundaries (sandboxing, git validation) while Python handles high-level orchestration policy.
-Sources: [python/src/worktrees_hives/issue_to_pr.py:1-24](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [AGENTS.md:16-20](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [README.md:14-38](https://github.com/rmems/worktree-hive/blob/main/README.md)
+Sources: [python/src/worktrees\_hives/issue\_to\_pr.py:1-24](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [AGENTS.md:16-20](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [README.md:14-38](https://github.com/rmems/worktree-hive/blob/main/README.md)
 
 ## Workflow Architecture and Lifecycle
 
@@ -33,7 +34,7 @@ The pipeline follows a strict sequence of steps to ensure isolation and safety. 
 4.  **Submission**: Branch pushing and PR creation with mandatory "Never-Merge" markers.
 5.  **Babysitting**: Continuous monitoring of CI status and review thread resolution.
 
-Sources: [python/src/worktrees_hives/issue_to_pr.py:10-17](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [AGENTS.md:162-172](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [REVIEW.md:7-12](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+Sources: [python/src/worktrees\_hives/issue\_to\_pr.py:10-17](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [AGENTS.md:162-172](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [REVIEW.md:7-12](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
 
 ### Process Flow Diagram
 The following diagram illustrates the sequence from an initial issue to a merge-ready PR status.
@@ -52,7 +53,7 @@ flowchart TD
     CI -- Green/Approved --> Ready[Merge Ready Report]
     Ready --> Human[Human Merge Decision]
 ```
-Sources: [python/src/worktrees_hives/issue_to_pr.py:126-146](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [REVIEW.md:7-12](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+Sources: [python/src/worktrees\_hives/issue\_to\_pr.py:126-146](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py), [REVIEW.md:7-12](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
 
 ## Safety Invariants and Enforcement
 
@@ -64,7 +65,7 @@ The pipeline implements multiple layers of enforcement to prevent destructive op
 *   **Sandboxing**: All work is restricted to a job-specific worktree. Paths are validated to prevent traversal (e.g., `..` escapes).
 *   **Fix Budget**: A maximum of three code-fix commits are allowed per PR per babysit cycle to prevent infinite loops.
 
-Sources: [AGENTS.md:16-47](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/git_safe.rs:59-105](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [python/src/worktrees_hives/babysit.py:27-28](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+Sources: [AGENTS.md:16-47](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/git\_safe.rs:59-105](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [python/src/worktrees\_hives/babysit.py:27-28](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
 
 ### Comparison of Enforcement Layers
 | Layer | Responsibility | Enforcement Type |
@@ -97,7 +98,7 @@ def run(self) -> IssueToPrResult:
         pr_url=pr_url,
     )
 ```
-Sources: [python/src/worktrees_hives/issue_to_pr.py:126-146](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+Sources: [python/src/worktrees\_hives/issue\_to\_pr.py:126-146](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
 
 ### Git and GH Safety Logic
 The Rust `git_safe.rs` module validates every command before execution. It maintains an `ALLOWED_GIT_SUBCOMMANDS` list and specifically checks for forbidden flags.
@@ -111,7 +112,7 @@ if is_merge_subcommand(subcommand) {
     });
 }
 ```
-Sources: [crates/wh-core/src/git_safe.rs:67-73](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git_safe.rs:18-49](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [crates/wh-core/src/git\_safe.rs:67-73](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git\_safe.rs:18-49](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ## Babysitting and CI Monitoring
 
@@ -126,20 +127,14 @@ Once a PR is opened, the `BabysitCycle` monitors the health of the PR. It classi
 | **CONFLICTING** | `mergeable` status is `CONFLICTING` or `mergeStateStatus` is `DIRTY`. |
 | **UNRESOLVED_THREADS** | Review comments exist that have not been marked as resolved. |
 
-Sources: [python/src/worktrees_hives/babysit.py:73-90](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py), [python/src/worktrees_hives/babysit.py:355-415](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+Sources: [python/src/worktrees\_hives/babysit.py:73-90](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py), [python/src/worktrees\_hives/babysit.py:355-415](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
 
 ### Review Thread Handling
 The pipeline identifies "actionable" review threads by scanning for keywords like "fix", "update", or "bug". If the fix budget is not exhausted, it triggers a `fix_handler` to apply changes.
-Sources: [python/src/worktrees_hives/babysit.py:539-563](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py), [python/src/worktrees_hives/babysit.py:565-585](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+Sources: [python/src/worktrees\_hives/babysit.py:539-563](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py), [python/src/worktrees\_hives/babysit.py:565-585](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
 
 ## Conclusion
 The Issue to Pull Request Pipeline provides a robust framework for automated code contributions while maintaining strict safety controls. By segregating high-level orchestration in Python from low-level security enforcement in Rust, the pipeline ensures that agent activity remains isolated, traceable, and incapable of performing unapproved merges or destructive git operations.
-
-## Related
-
-- [PR Babysitting Loop](PR-Babysitting-Loop)
-- [Job Discovery and Partitioning](Job-Discovery-and-Partitioning)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
 
 ---
 

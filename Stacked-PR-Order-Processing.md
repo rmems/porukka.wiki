@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/stacks.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/stacks.py)
-- [python/tests/test_stacks.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_stacks.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/watchlist.py)
+- [python/src/worktrees_hives/stacks.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/stacks.py)
+- [python/tests/test_stacks.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_stacks.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/watchlist.py)
 </details>
 
+# Stacked PR Order Processing
 
 Stacked PR Order Processing is a core orchestration logic within the `worktrees-hives` project that manages the sequence of operations for dependent Pull Requests. It ensures that agents process pull requests from the bottom of the stack (the base) upward to the tips. This bottom-up approach is a non-negotiable safety rule designed to maintain repository integrity and simplify conflict resolution.
 
@@ -143,12 +144,6 @@ Sources: [python/src/worktrees_hives/stacks.py:145-167](https://github.com/rmems
 Stacked PR Order Processing ensures that the `worktrees-hives` agent operates with a "base-first" strategy. By detecting branch dependencies and enforcing a strict bottom-up processing order, the system prevents agents from attempting to fix child PRs that are logically blocked by their parents. This architecture, combined with a strict fix budget and health-based scheduling, provides a stable foundation for automated PR management.
 
 Sources: [python/src/worktrees_hives/stacks.py:1-10](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/stacks.py), [REVIEW.md:12-14](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-
-## Related
-
-- [PR Babysitting Loop](PR-Babysitting-Loop)
-- [Active Job Watchlist](Active-Job-Watchlist)
-- [Code Review Guidelines](Code-Review-Guidelines)
 
 ---
 

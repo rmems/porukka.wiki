@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/paths.rs)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/paths.rs)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
 </details>
 
+# Rust Worktree Management
 
 Rust Worktree Management within the `worktree-hive` project provides a high-performance, safety-critical foundation for managing isolated Git worktrees. This system ensures that coding agents operate within strictly partitioned environments, preventing cross-contamination between different tasks or repositories. The Rust core (`wh-core`) handles the low-level filesystem operations, Git command execution, and path validation required to maintain these isolation guarantees.
 
@@ -135,12 +136,6 @@ Sources: [crates/wh/src/main.rs:133-145](https://github.com/rmems/worktree-hive/
 
 ## Conclusion
 Rust Worktree Management serves as the security boundary for the `worktree-hive` project. By centralizing filesystem mutation and Git execution within a safety-focused Rust library, the project ensures that high-level orchestration policy (handled by Python) cannot accidentally bypass critical isolation rules. This architecture provides developers and agents with a stable, sandboxed environment for automated code modification.
-
-## Related
-
-- [Path Sandboxing and Isolation](Path-Sandboxing-and-Isolation)
-- [Process Supervision](Process-Supervision)
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
 
 ---
 

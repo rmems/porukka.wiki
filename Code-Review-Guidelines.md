@@ -7,16 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [REVIEW.md](https://github.com/rmems/worktrees-hives/blob/main/REVIEW.md)
+- [AGENTS.md](https://github.com/rmems/worktrees-hives/blob/main/AGENTS.md)
+- [SKILL.md](https://github.com/rmems/worktrees-hives/blob/main/SKILL.md)
+- [README.md](https://github.com/rmems/worktrees-hives/blob/main/README.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktrees-hives/blob/main/python/src/worktrees_hives/babysit.py)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktrees-hives/blob/main/crates/wh-core/src/git_safe.rs)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktrees-hives/blob/main/python/src/worktrees_hives/issue_to_pr.py)
 
 </details>
 
+# Code Review Guidelines
 
 These guidelines define the lifecycle and quality standards for all contributions to the `worktrees-hives` project. The project follows a hybrid architecture where safety and policy are enforced across multiple layers, including a Rust core, a Python orchestrator, and portable agent skills. These standards apply to both human-authored and agent-authored changes to ensure repository integrity and non-negotiable safety.
 
@@ -111,12 +112,6 @@ Sources: [REVIEW.md:102-106](https://github.com/rmems/worktree-hive/blob/main/RE
 Code Review Guidelines for `worktrees-hives` ensure that all automated contributions are safe, isolated, and traceable. By enforcing hard stops in the Rust core and orchestration policies in Python, the project maintains a defense-in-depth strategy where no single failure can result in an unauthorized merge or history destruction.
 
 Sources: [AGENTS.md:195-201](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [REVIEW.md:108-112](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-
-## Related
-
-- [Rust Testing Gates](Rust-Testing-Gates)
-- [Python Testing Suite](Python-Testing-Suite)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
 
 ---
 

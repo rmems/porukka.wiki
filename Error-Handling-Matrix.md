@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/error.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/error.rs)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/status.rs)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+- [crates/wh-core/src/error.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/error.rs)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/status.rs)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
 </details>
 
+# Error Handling Matrix
 
 ## Introduction
 The Error Handling Matrix in `worktrees-hives` defines a multi-layered strategy for identifying, reporting, and recovering from failures across its Python/Rust hybrid architecture. The system distinguishes between soft-policy orchestration errors in Python and hard-enforcement safety violations in the Rust core (`wh-core`). Errors are categorized into machine-readable codes to ensure that the orchestrator can classify failures without parsing human-readable prose.
@@ -143,12 +144,6 @@ Sources: [crates/wh-core/src/status.rs:98-112](https://github.com/rmems/worktree
 
 ## Conclusion
 The Error Handling Matrix ensures safety by placing hard stops in Rust while allowing Python to handle complex orchestration logic. By categorizing failures into structured policy codes and job states, `worktrees-hives` provides a robust framework for agents to operate within strict safety boundaries, ensuring that every error is actionable and traceable.
-
-## Related
-
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
-- [Process Supervision](Process-Supervision)
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
 
 ---
 

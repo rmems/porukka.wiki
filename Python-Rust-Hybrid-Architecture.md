@@ -7,16 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
 
 </details>
 
+# Python/Rust Hybrid Architecture
 
 The `worktrees-hives` project utilizes a Python/Rust hybrid architecture designed to balance rapid iteration with strict safety enforcement. In this system, Rust serves as the "Safety Core," owning performance, memory discipline, and hard enforcement of safety policies regarding version control mutations. Python acts as the "Orchestrator," handling high-level policies, agent coordination, human-readable reporting, and ecosystem integration.
 
@@ -186,12 +187,6 @@ Sources: [python/src/worktrees_hives/issue_to_pr.py:206-225](https://github.com/
 The Python/Rust Hybrid Architecture provides a robust framework for agentic automation by separating policy from enforcement. Python’s flexibility allows for complex orchestration of subagents and CI monitoring, while Rust’s safety-centric design prevents automated agents from performing destructive or unauthorized actions on sensitive repositories. This "Defense in Depth" strategy ensures that even if an agent's logic fails, the underlying system remains secure.
 
 Sources: [README.md:40-44](https://github.com/rmems/worktree-hive/blob/main/README.md), [SKILL.md:65-71](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-
-## Related
-
-- [Component Boundaries and Responsibilities](Component-Boundaries-and-Responsibilities)
-- [Python Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 
 ---
 

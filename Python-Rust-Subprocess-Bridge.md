@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [python/src/worktrees\_hives/bridge.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/bridge.py)
-- [python/tests/test\_bridge.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_bridge.py)
-- [python/src/worktrees\_hives/issue\_to\_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [python/src/worktrees\_hives/\_\_init\_\_.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/__init__.py)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [python/src/worktrees\_hives/bridge.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/bridge.py)
+- [python/tests/test\_bridge.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_bridge.py)
+- [python/src/worktrees\_hives/issue\_to\_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [python/src/worktrees\_hives/\_\_init\_\_.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/__init__.py)
 </details>
 
+# Python-Rust Subprocess Bridge
 
 The Python-Rust Subprocess Bridge serves as the critical communication layer between the high-level Python orchestration policy and the low-level Rust safety core. This hybrid architecture ensures that while Python manages complex agent coordination and reporting, the Rust `wh` binary enforces non-negotiable safety invariants such as path sandboxing, branch verification, and the prohibition of automated merges.
 
@@ -118,12 +119,6 @@ Sources: [README.md:52-64](https://github.com/rmems/worktree-hive/blob/main/READ
 The Python-Rust Subprocess Bridge is the architectural anchor of the `worktrees-hives` project. By defining a rigid, versioned JSON contract and leveraging Rust's safety guarantees at the process boundary, it allows the system to remain flexible and orchestrator-agnostic while ensuring that automated agents operate within strict, non-negotiable guardrails.
 
 Sources: [README.md:125-132](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:162-175](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
-- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 
 ---
 

@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/contract.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/contract.rs)
-- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/__init__.py)
-- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/status.rs)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [python/tests/test_bridge.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_bridge.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
+- [crates/wh-core/src/contract.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/contract.rs)
+- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/__init__.py)
+- [crates/wh-core/src/status.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/status.rs)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [python/tests/test_bridge.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_bridge.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
 </details>
 
+# V1 JSON Contract Protocol
 
 ## Introduction
 
@@ -156,12 +157,6 @@ Sources: [crates/wh/src/main.rs:97-108](https://github.com/rmems/worktree-hive/b
 The V1 JSON Contract Protocol provides a robust, safety-oriented bridge between the high-level orchestration logic in Python and the low-level execution core in Rust. By utilizing structured JSON envelopes and stable error codes, it ensures that all operations are transparent, machine-readable, and strictly governed by the repository's safety invariants. This foundation allows for the secure deployment of AI agents to manage complex git workflows across multiple platforms.
 
 Sources: [AGENTS.md:117-124](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [README.md:20-25](https://github.com/rmems/worktree-hive/blob/main/README.md)
-
-## Related
-
-- [Python Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
-- [Error Handling Matrix](Error-Handling-Matrix)
-- [Durable Job State Tracking](Durable-Job-State-Tracking)
 
 ---
 

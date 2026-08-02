@@ -7,16 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
+- [AGENTS.md](https://github.com/rmems/worktrees-hives/blob/main/AGENTS.md)
+- [README.md](https://github.com/rmems/worktrees-hives/blob/main/README.md)
+- [REVIEW.md](https://github.com/rmems/worktrees-hives/blob/main/REVIEW.md)
+- [SKILL.md](https://github.com/rmems/worktrees-hives/blob/main/SKILL.md)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktrees-hives/blob/main/crates/wh-core/src/worktree.rs)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktrees-hives/blob/main/crates/wh-core/src/git_safe.rs)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktrees-hives/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktrees-hives/blob/main/python/src/worktrees_hives/babysit.py)
 </details>
 
+# Component Boundaries & Responsibilities
 
 The `worktrees-hives` project is architected as a Python/Rust hybrid designed to turn issues into pull requests and babysit them using isolated subagents. The system establishes clear boundaries between high-level orchestration, low-level safety enforcement, and agent guidance to ensure that automated workflows remain secure and predictable.
 
@@ -127,12 +128,6 @@ The system is designed with a "Defense in Depth" approach where multiple layers 
 *   **Rust** prevents the system from ever executing a merge or escaping its filesystem sandbox.
 
 Sources: [README.md:48-62](https://github.com/rmems/worktree-hive/blob/main/README.md), [SKILL.md:92-101](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-
-## Related
-
-- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
-- [Rust Worktree Management](Rust-Worktree-Management)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
 
 ---
 

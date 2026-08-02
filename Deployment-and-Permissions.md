@@ -7,16 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [AGENTS.md](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [SKILL.md](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
 
 </details>
 
+# Deployment & Permissions
 
 The **worktrees-hives** project utilizes a multi-layered security and deployment architecture to transform issues into pull requests while strictly maintaining safety invariants. The system is built as a Python/Rust hybrid where Rust serves as the authoritative safety layer, enforcing hard stops for destructive or unauthorized operations, while Python manages orchestration policy.
 
@@ -141,12 +142,6 @@ Sources: [AGENTS.md:204-210](https://github.com/rmems/worktree-hive/blob/main/AG
 
 ## Summary
 Deployment in `worktrees-hives` is centered around the secure allocation of isolated worktrees, while permissions are enforced through a restrictive allowlist of Git/GH commands. The hybrid architecture ensures that security is not solely reliant on high-level orchestration but is rooted in a hard-enforcement Rust core that prevents unauthorized merges and destructive pushes.
-
-## Related
-
-- [Allowlist and Configuration](Allowlist-and-Configuration)
-- [Runtime Paths and Data Dirs](Runtime-Paths-and-Data-Dirs)
-- [Setup and Installation](Setup-and-Installation)
 
 ---
 

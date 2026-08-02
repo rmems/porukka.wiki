@@ -7,13 +7,14 @@
 
 The following files were used as context for generating this wiki page:
 
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
 </details>
 
+# Safe Subagent Prompts
 
 Safe Subagent Prompts constitute the primary interface and instruction set for AI coding agents participating in the `worktrees-hives` ecosystem. These prompts are designed to ensure that agents operate within strict safety boundaries, preventing automated merges and destructive repository operations while performing tasks like issue discovery, code changes, and pull request (PR) babysitting. Sources: [SKILL.md:1-12](https://github.com/rmems/worktree-hive/blob/main/SKILL.md), [README.md:1-10](https://github.com/rmems/worktree-hive/blob/main/README.md)
 
@@ -133,12 +134,6 @@ The `SafeGitCommand` and `SafeGhCommand` structures in Rust provide the final va
 
 ## Summary
 Safe Subagent Prompts are the foundational instructions that govern AI interactions with the `worktrees-hives` system. By combining explicit rules in `SKILL.md` with hard enforcement in `wh-core`, the system ensures that subagents remain isolated within their worktrees, respect a strict commit budget, and never perform automated merges, maintaining human control over the repository's final state. Sources: [README.md:46-60](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:12-25](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [Agent Skills and Integration](Agent-Skills-and-Integration)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
 
 ---
 

@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees\_hives/ci\_taxonomy.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/ci_taxonomy.py)
-- [python/src/worktrees\_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/tests/test\_ci\_taxonomy.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_ci_taxonomy.py)
-- [python/tests/test\_babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_babysit.py)
-- [python/src/worktrees\_hives/\_\_init\_\_.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/__init__.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
+- [python/src/worktrees\_hives/ci\_taxonomy.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/ci_taxonomy.py)
+- [python/src/worktrees\_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/tests/test\_ci\_taxonomy.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_ci_taxonomy.py)
+- [python/tests/test\_babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_babysit.py)
+- [python/src/worktrees\_hives/\_\_init\_\_.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/__init__.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
 </details>
 
+# CI Monitoring & Taxonomy
 
 The **CI Monitoring & Taxonomy** system within `worktrees-hives` provides a robust framework for interpreting Continuous Integration (CI) results on GitHub Pull Requests. It serves as the "eyes" of the orchestrator's babysit loop, allowing agents to distinguish between fixable test failures, transient infrastructure timeouts, and external third-party reports that require human intervention.
 
@@ -151,12 +152,6 @@ Sources: [python/src/worktrees_hives/ci_taxonomy.py](https://github.com/rmems/wo
 ## Summary
 
 CI Monitoring & Taxonomy acts as the critical intelligence layer of the `worktrees-hives` orchestrator. By systematically classifying GitHub check runs into Classes A, B, and C, the project ensures that automated agents act safely and effectively. It maintains a strict "never-merge" policy and a finite fix budget to ensure that human developers remain in control of the codebase's final state.
-
-## Related
-
-- [PR Babysitting Loop](PR-Babysitting-Loop)
-- [Error Handling Matrix](Error-Handling-Matrix)
-- [Python Testing Suite](Python-Testing-Suite)
 
 ---
 

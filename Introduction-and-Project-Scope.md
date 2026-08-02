@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [CLAUDE.md](https://github.com/rmems/worktree-hive/blob/main/CLAUDE.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [CLAUDE.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/CLAUDE.md)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
 </details>
 
+# Introduction & Project Scope
 
 `worktrees-hives` is a multi-platform foundation designed to automate the lifecycle of transforming software issues into pull requests (PRs) and managing those PRs through a "babysitting" process using isolated subagents. The system is built as a Python/Rust hybrid where Rust provides a high-performance, safety-critical core for git operations, while Python handles high-level orchestration, policy, and agent integration. Sources: [README.md:3-6](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:5-7](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
 
@@ -101,13 +102,6 @@ Sources: [README.md:100-108](https://github.com/rmems/worktree-hive/blob/main/RE
 ## Project Scope Summary
 
 The `worktrees-hives` project is focused on creating a secure, scalable foundation for AI-driven software development. Its scope is limited to the **preparation** and **monitoring** of code changes within isolated worktrees. By offloading hard safety enforcement to a Rust-based core and orchestration to a flexible Python layer, the project provides a robust environment for subagents to resolve issues while ensuring human operators retain total control over the repository's main branch. Sources: [README.md:12-25](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:237-248](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [Overview](Overview)
-- [Setup and Installation](Setup-and-Installation)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 
 ---
 

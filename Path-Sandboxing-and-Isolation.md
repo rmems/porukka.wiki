@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/paths.rs)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [python/src/worktrees_hives/claim.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/claim.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/paths.rs)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [python/src/worktrees_hives/claim.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/claim.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
 </details>
 
+# Path Sandboxing & Isolation
 
 Path Sandboxing and Isolation in `worktrees-hives` is a critical safety mechanism designed to ensure that automated coding agents operate strictly within designated, isolated environments. The system prevents agents from modifying files outside their assigned job boundaries by enforcing a rigid directory structure and validating all path manipulations against a configured base.
 
@@ -144,12 +145,6 @@ Sources: [crates/wh-core/src/paths.rs:77-102](https://github.com/rmems/worktree-
 - **Authority**: Rust `wh-core` is the final authority on path safety; Python checks are for early error reporting and developer convenience.
 
 Sources: [AGENTS.md:27-32](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/worktree.rs:218-226](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs), [python/src/worktrees_hives/issue_to_pr.py:446-462](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-
-## Related
-
-- [Runtime Paths and Data Dirs](Runtime-Paths-and-Data-Dirs)
-- [Rust Worktree Management](Rust-Worktree-Management)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
 
 ---
 

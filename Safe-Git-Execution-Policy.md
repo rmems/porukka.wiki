@@ -7,19 +7,20 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/git\_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/supervisor.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
+- [crates/wh-core/src/git\_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/supervisor.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
 </details>
 
+# Safe Git Execution Policy
 
 The **Safe Git Execution Policy** is a core security framework within `worktrees-hives` designed to prevent destructive or unauthorized version control operations by automated agents. It acts as a hard safety boundary that enforces non-negotiable rules, such as prohibiting automated merges and restricting force-pushes to safer alternatives. This policy ensures that while agents can propose changes through pull requests, the final authority over the repository state remains with human operators.
 
-Sources: [README.md:3-5](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:10-15](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/git_safe.rs:1-10](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [README.md:3-5](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:10-15](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/git\_safe.rs:1-10](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ## Architecture and Enforcement Layers
 
@@ -52,16 +53,16 @@ The project adheres to several absolute rules that no agent or platform override
 *   **No Bare Force Pushes:** Commands like `git push --force` or `git push -f` are blocked because they are destructive. Only `--force-with-lease` is permitted for rebasing an agent's own branch.
 *   **No Out-of-Bounds Edits:** Agents are restricted to their assigned worktree and feature branch.
 
-Sources: [AGENTS.md:13-25](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [SKILL.md:13-28](https://github.com/rmems/worktree-hive/blob/main/SKILL.md), [crates/wh-core/src/git_safe.rs:8-10](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [AGENTS.md:13-25](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [SKILL.md:13-28](https://github.com/rmems/worktree-hive/blob/main/SKILL.md), [crates/wh-core/src/git\_safe.rs:8-10](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ### Policy Implementation in Rust
 The `SafeGitCommand` and `SafeGhCommand` structures in `wh-core` encapsulate the validation logic.
 
 | Mechanism | Description | Source |
 | :--- | :--- | :--- |
-| **Subcommand Allowlist** | Only specific git subcommands (e.g., `add`, `commit`, `push`) are permitted. | [git_safe.rs:16-45](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
-| **Flag Blacklist** | Dangerous flags like `--force`, `--mirror`, or `--auto` (for gh) are explicitly blocked. | [git_safe.rs:114-150](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
-| **Branch Verification** | Mutating commands must verify they are operating on the expected feature branch. | [git_safe.rs:198-212](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
+| **Subcommand Allowlist** | Only specific git subcommands (e.g., `add`, `commit`, `push`) are permitted. | [git\_safe.rs:16-45](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
+| **Flag Blacklist** | Dangerous flags like `--force`, `--mirror`, or `--auto` (for gh) are explicitly blocked. | [git\_safe.rs:114-150](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
+| **Branch Verification** | Mutating commands must verify they are operating on the expected feature branch. | [git\_safe.rs:198-212](https://github.com/rmems/worktree-hive/blob/main/git_safe.rs) |
 | **Wrapper Rejection** | Shells (`sh`, `bash`) and interpreters (`python`, `perl`) are blocked to prevent policy bypass via script injection. | [supervisor.rs:384-415](https://github.com/rmems/worktree-hive/blob/main/supervisor.rs) |
 
 ## Git Command Validation Logic
@@ -86,12 +87,12 @@ flowchart TD
 ```
 *The flow of validation for a git command, ensuring subcommands and flags meet safety criteria before execution.*
 
-Sources: [crates/wh-core/src/git_safe.rs:96-196](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [crates/wh-core/src/git\_safe.rs:96-196](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ### Mutating Commands and Branch Integrity
 Mutating commands (listed in `MUTATING_SUBCOMMANDS`) require an `expected_branch` parameter. Before execution, the system resolves the current branch via `rev-parse --abbrev-ref HEAD` and compares it to the expected value to prevent agents from accidentally modifying the wrong branch (e.g., `main`).
 
-Sources: [crates/wh-core/src/git_safe.rs:48-70](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git_safe.rs:198-212](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [crates/wh-core/src/git\_safe.rs:48-70](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git\_safe.rs:198-212](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ## GitHub CLI (gh) Safety
 
@@ -102,7 +103,7 @@ The `SafeGhCommand` structure applies similar restrictions to the GitHub CLI. It
 *   **Flags:** `--merge`, `--squash`, `--rebase`, `--auto`, and `--admin` are forbidden in any `gh` context.
 *   **API Access:** The `gh api` subcommand is intentionally excluded from the allowlist to prevent agents from bypassing safety rules via direct REST or GraphQL calls to merge endpoints.
 
-Sources: [crates/wh-core/src/git_safe.rs:77-91](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git_safe.rs:240-276](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+Sources: [crates/wh-core/src/git\_safe.rs:77-91](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs), [crates/wh-core/src/git\_safe.rs:240-276](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
 
 ## Supervisor and Process Execution
 
@@ -144,12 +145,6 @@ Sources: [crates/wh-core/src/supervisor.rs:32-60](https://github.com/rmems/workt
 The Safe Git Execution Policy is the "hard safety core" of the Worktree Hive. By moving safety enforcement from soft prompt guidance into a compiled Rust library that validates subprocess arguments, the system ensures that critical repository invariants—primarily the prohibition of automated merges—cannot be bypassed by malformed AI intents or application-level bugs.
 
 Sources: [AGENTS.md:173-175](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [README.md:54-57](https://github.com/rmems/worktree-hive/blob/main/README.md)
-
-## Related
-
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Process Supervision](Process-Supervision)
-- [Rust Testing Gates](Rust-Testing-Gates)
 
 ---
 

@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/tests/test_babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_babysit.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/__init__.py)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/tests/test_babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_babysit.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [python/src/worktrees_hives/__init__.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/__init__.py)
 </details>
 
+# PR Babysitting Loop
 
 The PR Babysitting Loop is a core orchestration pattern in the `worktrees-hives` project designed to monitor Pull Request (PR) health, resolve CI failures, and address review feedback through automated agent cycles. It generalizes the single-repo babysitting skill into a callable Python module that handles multi-repo environments in parallel while adhering to strict safety invariants.
 
@@ -132,12 +133,6 @@ Sources: [python/src/worktrees_hives/babysit.py:115-200](https://github.com/rmem
 The PR Babysitting Loop provides a structured, safe, and policy-driven approach to automated PR maintenance. By combining rigid safety invariants (never-merge, fix caps) with stacked-PR awareness, it ensures that agents contribute constructively without manual intervention, while keeping humans as the final authority for repository changes.
 
 Sources: [REVIEW.md:5-20](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md), [AGENTS.md:200-215](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Related
-
-- [CI Monitoring and Taxonomy](CI-Monitoring-and-Taxonomy)
-- [Stacked PR Order Processing](Stacked-PR-Order-Processing)
-- [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
 
 ---
 

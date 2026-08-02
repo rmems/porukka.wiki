@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/babysit.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [python/src/worktrees_hives/babysit.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/babysit.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
 </details>
 
+# Agent Skills & Integration
 
 ## Introduction
 Agent Skills & Integration defines the standard interface and behavioral constraints for AI coding agents participating in the `worktrees-hives` ecosystem. The system is designed as a Python/Rust hybrid where agents utilize portable prompts (skills) to interact with a Python orchestration layer, which in turn leverages a Rust safety core to perform git and GitHub operations.
@@ -143,12 +144,6 @@ Sources: [AGENTS.md:77-84](https://github.com/rmems/worktree-hive/blob/main/AGEN
 
 ## Summary
 Agent Skills & Integration in `worktrees-hives` provides a robust framework for autonomous coding tasks while maintaining human control over the final merge. By combining soft prompt instructions with hard binary enforcement in Rust, the system ensures that agents remain isolated within their worktrees and operate within a strict 3-commit fix budget per cycle. This structure allows for reliable, multi-platform agent orchestration without risking repository integrity.
-
-## Related
-
-- [Safe Subagent Prompts](Safe-Subagent-Prompts)
-- [Agent Attribution Logging](Agent-Attribution-Logging)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
 
 ---
 

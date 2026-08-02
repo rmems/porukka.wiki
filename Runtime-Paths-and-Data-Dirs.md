@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/paths.rs)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [python/tests/test_paths.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_paths.py)
-- [python/tests/test_claim.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_claim.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/paths.rs)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [python/tests/test_paths.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_paths.py)
+- [python/tests/test_claim.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_claim.py)
 </details>
 
+# Runtime Paths & Data Dirs
 
 The `worktrees-hives` project utilizes a structured filesystem convention to manage isolated agent work environments, persistent state, and cross-platform data compatibility. The system is designed as a Python/Rust hybrid where the Rust core (`wh-core`) serves as the authoritative layer for path resolution and sandbox enforcement.
 
@@ -108,12 +109,6 @@ Sources: [AGENTS.md:195-201](https://github.com/rmems/worktree-hive/blob/main/AG
 
 ## Summary
 The runtime path architecture in `worktrees-hives` serves as a critical security boundary. By centralizing path resolution in Rust and employing strict segment validation, the system ensures that multi-agent orchestration remains isolated and safe across Windows, macOS, and Linux environments. These paths provide the necessary structure for the "Hive" runtime to manage job states and repository worktrees without risk of cross-boundary interference.
-
-## Related
-
-- [Path Sandboxing and Isolation](Path-Sandboxing-and-Isolation)
-- [Setup and Installation](Setup-and-Installation)
-- [Deployment and Permissions](Deployment-and-Permissions)
 
 ---
 

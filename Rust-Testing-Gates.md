@@ -7,15 +7,16 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/supervisor.rs)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/supervisor.rs)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
 </details>
 
+# Rust Testing Gates
 
 Rust Testing Gates in the `worktrees-hives` project represent the primary safety and quality enforcement layer. Unlike "soft" policy constraints in the Python orchestrator or agent prompts, the Rust core (`wh-core`) implements "hard" enforcement gates that reject unsafe `git` or `gh` operations at the process boundary. These gates ensure that no malformed prompt or orchestrator bug can bypass critical safety invariants, such as the prohibition against automated merges and destructive force-pushes.
 
@@ -134,12 +135,6 @@ Sources: [README.md:95-103](https://github.com/rmems/worktree-hive/blob/main/REA
 Rust Testing Gates serve as the authoritative safety layer for `worktrees-hives`. By moving safety enforcement from soft prompt guidance to hard-coded Rust primitives, the system ensures that critical operations—like branch mutation and PR management—always occur within a validated sandbox. These gates, combined with the contributor quality suite, maintain the project's integrity in a multi-agent environment.
 
 Sources: [AGENTS.md:123-126](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [README.md:27-33](https://github.com/rmems/worktree-hive/blob/main/README.md)
-
-## Related
-
-- [Code Review Guidelines](Code-Review-Guidelines)
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
-- [Python Testing Suite](Python-Testing-Suite)
 
 ---
 

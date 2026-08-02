@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [python/src/worktrees_hives/discover.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/discover.py)
-- [python/src/worktrees_hives/claim.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/claim.py)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [python/src/worktrees_hives/bridge.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/bridge.py)
-- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/worktree.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+- [python/src/worktrees_hives/discover.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/discover.py)
+- [python/src/worktrees_hives/claim.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/claim.py)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [python/src/worktrees_hives/bridge.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/bridge.py)
+- [crates/wh-core/src/worktree.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/worktree.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
 </details>
 
+# Job Discovery & Partitioning
 
 Job Discovery & Partitioning is the process within `worktrees-hives` where potential work (GitHub issues or Pull Requests) is identified and allocated into isolated execution environments. This system ensures that coding agents operate within a controlled scope, adhering to an owner allowlist and safe repository boundaries. The Python orchestrator handles the high-level discovery and partitioning policy, while the Rust core enforces hard safety during the subsequent allocation of resources.
 
@@ -139,12 +140,6 @@ Sources: [python/src/worktrees_hives/claim.py:53-65](https://github.com/rmems/wo
 
 ## Summary
 Job Discovery & Partitioning provides the foundational security and organizational structure for `worktrees-hives`. By combining flexible Python-based discovery policies with rigid Rust-based filesystem and git safety enforcements, the project ensures that agents can be deployed across multiple repositories and owners without the risk of cross-job interference or unauthorized repository access.
-
-## Related
-
-- [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
-- [Allowlist and Configuration](Allowlist-and-Configuration)
-- [Active Job Watchlist](Active-Job-Watchlist)
 
 ---
 

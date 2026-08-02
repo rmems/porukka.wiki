@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/supervisor.rs)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+- [crates/wh-core/src/supervisor.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/supervisor.rs)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
 </details>
 
+# Process Supervision
 
 Process Supervision within the `worktrees-hives` project is a critical safety and management layer that governs the execution of external commands, particularly `git` and `gh`. It acts as a "hard enforcement" boundary implemented in Rust (`wh-core`) to ensure that even if higher-level orchestration layers (like Python) or agent prompts fail, unsafe operations are blocked at the process boundary.
 
@@ -133,12 +134,6 @@ Sources: [crates/wh/src/main.rs:156-200](https://github.com/rmems/worktree-hive/
 ## Summary
 
 Process Supervision serves as the authoritative safety layer of the `worktrees-hives` platform. By implementing hard stops in Rust, it ensures that high-level agents cannot violate core invariants—such as the prohibition on automated merging or destructive force-pushes—regardless of the orchestrator's state or prompt engineering. Through strict command allowlisting, process-group isolation, and resource limits, it provides a robust environment for autonomous coding agents to operate safely within isolated worktrees.
-
-## Related
-
-- [Safe Git Execution Policy](Safe-Git-Execution-Policy)
-- [Rust Worktree Management](Rust-Worktree-Management)
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 
 ---
 

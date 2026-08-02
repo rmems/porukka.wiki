@@ -7,14 +7,15 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [crates/wh/src/main.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh/src/main.rs)
-- [python/pyproject.toml](https://github.com/rmems/worktree-hive/blob/main/python/pyproject.toml)
-- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/paths.rs)
-- [Cargo.toml](https://github.com/rmems/worktree-hive/blob/main/Cargo.toml)
+- [README.md](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [AGENTS.md](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [crates/wh/src/main.rs](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh/src/main.rs)
+- [python/pyproject.toml](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/pyproject.toml)
+- [crates/wh-core/src/paths.rs](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/paths.rs)
+- [Cargo.toml](https://github.com/rmems/worktrees-hives/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/Cargo.toml)
 </details>
 
+# Setup and Installation
 
 `worktrees-hives` is a hybrid Python/Rust foundation designed to turn issues into pull requests using isolated subagents. The setup process involves building a Rust-based safety core (`wh`) and installing a Python-based orchestration package (`worktrees-hives`) that drives the high-level policy.
 
@@ -136,12 +137,6 @@ Sources: [crates/wh-core/src/paths.rs:13-45](https://github.com/rmems/worktree-h
 ## Summary
 
 Setting up `worktrees-hives` requires a functioning Rust 1.85+ toolchain and Python 3.10+ environment. Once the `wh` binary is built and the Python package is installed, the system is governed by the `WH_ALLOWED_OWNERS` allowlist and the `WH_WORKTREE_BASE` sandbox. This ensures all agent activities are isolated and restricted to safe, non-merging git operations.
-
-## Related
-
-- [Allowlist and Configuration](Allowlist-and-Configuration)
-- [Runtime Paths and Data Dirs](Runtime-Paths-and-Data-Dirs)
-- [Deployment and Permissions](Deployment-and-Permissions)
 
 ---
 

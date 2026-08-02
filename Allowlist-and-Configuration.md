@@ -7,16 +7,17 @@
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/main/README.md)
-- [python/src/worktrees_hives/discover.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/discover.py)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/main/python/src/worktrees_hives/issue_to_pr.py)
-- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/main/python/tests/test_watchlist.py)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
+- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
+- [python/src/worktrees_hives/discover.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/discover.py)
+- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
+- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
+- [python/src/worktrees_hives/issue_to_pr.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/src/worktrees_hives/issue_to_pr.py)
+- [python/tests/test_watchlist.py](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/python/tests/test_watchlist.py)
+- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
 
 </details>
 
+# Allowlist & Configuration
 
 The **Allowlist & Configuration** system in `worktrees-hives` serves as the primary security boundary and operational framework for controlling repository access and agent behavior. It ensures that automated agents operate only within authorized scopes and adhere to strict safety invariants, such as never-merge policies and constrained force-pushing.
 
@@ -128,12 +129,6 @@ Sources: [python/src/worktrees_hives/issue_to_pr.py:44-55](https://github.com/rm
 
 ## Summary
 The **Allowlist & Configuration** module provides a defense-in-depth security model. By combining soft Python-level orchestration policies (like the fix budget) with hard Rust-level enforcement (like the never-merge and force-push blocks), `worktrees-hives` ensures that automated agents remain safe, predictable, and restricted to operator-approved repository scopes.
-
-## Related
-
-- [Setup and Installation](Setup-and-Installation)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Job Discovery and Partitioning](Job-Discovery-and-Partitioning)
 
 ---
 
