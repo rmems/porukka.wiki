@@ -123,7 +123,7 @@ Sources: [README.md:125-132](https://github.com/rmems/worktree-hive/blob/main/RE
 
 - [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 - [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
-- [Python Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
+- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 
 ---
 

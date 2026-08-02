@@ -130,7 +130,7 @@ Sources: [README.md:48-62](https://github.com/rmems/worktree-hive/blob/main/READ
 
 ## Related
 
-- [Python Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
+- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 - [Rust Worktree Management](Rust-Worktree-Management)
 - [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
 

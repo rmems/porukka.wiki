@@ -107,7 +107,7 @@ The `worktrees-hives` project is focused on creating a secure, scalable foundati
 - [Overview](Overview)
 - [Setup and Installation](Setup-and-Installation)
 - [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Python Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
+- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 
 ---
 
