@@ -1,86 +1,22 @@
-<!-- package source=CLAUDE.md mirrored_by=Grok Build: Grok 4.5 (high) -->
+<!-- package source=CLAUDE.md — mirrored from repo main @ a3d0d57, refreshed 2026-09-16 by KAI -->
 
 # Project Instructions for AI Agents
 
 This file provides instructions and context for AI coding agents working on this project.
 
-<!-- BEGIN BEADS INTEGRATION v:1 profile:minimal hash:7510c1e2 -->
-## Beads Issue Tracker
+## Repository policy
 
-This project uses **bd (beads)** for issue tracking. Run `bd prime` to see full workflow context and commands.
+[`AGENTS.md`](AGENTS.md) is the authoritative contribution, autonomy, attribution, review, validation, Beads, session-completion, and merge-safety contract. Claude agents must read it before mutating work. Do not duplicate that common contract here.
 
-### Quick Reference
+Use these `AGENTS.md` sections as the single source of truth:
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>         # Complete work
-```
+- [Beads Issue Tracker](AGENTS.md#beads-issue-tracker)
+- [Session Completion](AGENTS.md#session-completion)
+- [Attribution semantics](AGENTS.md#attribution-semantics)
+- [Human-authorized one-shot merge protocol](AGENTS.md#human-authorized-one-shot-merge-protocol)
 
-### Rules
+Interactive PR monitoring belongs to the installed companion `babysit-pr` skill. That skill is portable operator guidance, not a security boundary. Rust `writ-core` remains the hard code-enforced boundary for worktree, branch, path, process, push, runtime no-merge, auto-merge, and merge-queue controls.
 
-- Use `bd` for ALL task tracking — do NOT use TodoWrite, TaskCreate, or markdown TODO lists
-- Run `bd prime` for detailed command reference and session close protocol
-- Use `bd remember` for persistent knowledge — do NOT use MEMORY.md files
+## Claude-specific delegation
 
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
-
-## Session Completion
-
-**When ending a work session**, you MUST complete ALL steps below. Work is NOT complete until `git push` succeeds.
-
-**MANDATORY WORKFLOW:**
-
-1. **File issues for remaining work** - Create issues for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **PUSH TO REMOTE** - This is MANDATORY:
-   ```bash
-   git pull --rebase
-   git push
-   git status  # MUST show "up to date with origin"
-   ```
-5. **Clean up** - Clear stashes, prune remote branches
-6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Provide context for next session
-
-**CRITICAL RULES:**
-- Work is NOT complete until `git push` succeeds
-- NEVER stop before pushing - that leaves work stranded locally
-- NEVER say "ready to push when you are" - YOU must push
-- If push fails, resolve and retry until it succeeds
-<!-- END BEADS INTEGRATION -->
-
-
-## Build & Test
-
-_Add your build and test commands here_
-
-```bash
-# Example:
-# npm install
-# npm test
-```
-
-## Architecture Overview
-
-_Add a brief overview of your project architecture_
-
-## Conventions & Patterns
-
-_Add your project-specific conventions here_
-
----
-
-
-
-## Related
-
-- [Home](Home)
-- [Overview](Overview)
-- [Introduction & Project Scope](Introduction-and-Project-Scope)
-
-*Last updated: 2026-08-01*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/worktree-hive) · package tip `bc29291` (main @ 0.1.0)*
+When Claude delegates writable work, give each worker its own `writ`-created assigned worktree and branch. The controller coordinates results and retains publication authority; it never gives two writable workers a shared worktree. Use the portable worker prompt and lifecycle in [`SKILL.md`](SKILL.md), and the shared review checklist in [`REVIEW.md`](REVIEW.md).

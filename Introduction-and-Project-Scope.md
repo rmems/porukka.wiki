@@ -1,110 +1,57 @@
-<!-- Cubic wiki source=rmems/worktree-hive pageRef=page-intro mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Introduction & Project Scope
 
-<details>
-<summary>Relevant source files</summary>
+`writ` is a **Rust safety core for coding-agent fleets**: isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**.
 
-The following files were used as context for generating this wiki page:
+Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agent host how to spawn them. The installed companion `babysit-pr` skill can watch a pull request until it is merge-ready. **A human still merges** — `writ` exposes no merge path, auto-merge, or merge queue.
 
-- [README.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/README.md)
-- [AGENTS.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/AGENTS.md)
-- [SKILL.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/SKILL.md)
-- [REVIEW.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/REVIEW.md)
-- [CLAUDE.md](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/CLAUDE.md)
-- [crates/wh-core/src/git_safe.rs](https://github.com/rmems/worktree-hive/blob/e0817f74f778a944a9c2affbdcab17df6bc9d0a2/crates/wh-core/src/git_safe.rs)
-</details>
+> [!IMPORTANT]
+> This repository is **mid-pivot**. It is becoming `writ` — the enforcement and admission-control layer for agent fleets. The crate rename and the GitHub repository rename have both landed under milestone M2. See [#1](https://github.com/rmems/writ/issues/1) for the product epic and [#124](https://github.com/rmems/writ/issues/124) for the current phase (hook enforcement).
 
-# Introduction & Project Scope
+## What writ is
 
-`worktrees-hives` is a multi-platform foundation designed to automate the lifecycle of transforming software issues into pull requests (PRs) and managing those PRs through a "babysitting" process using isolated subagents. The system is built as a Python/Rust hybrid where Rust provides a high-performance, safety-critical core for git operations, while Python handles high-level orchestration, policy, and agent integration. Sources: [README.md:3-6](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:5-7](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+- **Admission control for writes.** `writ` does not assign work. It **admits writes**: worktree isolation with exact-base identity, allowlisted `git`/`gh` mutations, path sandboxing, and supervised process execution.
+- **One binary, two layers.** `writ` (CLI) parses arguments and maps policy failures to exit code 2; `writ-core` is the reusable library and hard enforcement boundary. Git is always invoked as a subprocess — never libgit2.
+- **A portable skill, not a runtime.** `SKILL.md` is platform-neutral procedure for agent hosts (Claude Code agent teams, `/batch`, Cursor, Codex). It is guidance, not a security boundary.
 
-The project's primary objective is to provide a sandboxed environment where AI coding agents can safely contribute to repositories without the risk of destructive operations like unauthorized merges or unsafe force-pushes. It enforces a strict "human-in-the-loop" model where agents prepare work, but final merge decisions are exclusively reserved for human operators. Sources: [README.md:8-10](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:12-14](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [REVIEW.md:10-14](https://github.com/rmems/worktree-hive/blob/main/REVIEW.md)
+## What writ is not
 
-## Hybrid Architecture & Ownership
+- **Not an orchestrator.** Scaffold-era hive verbs (`discover`, `add`, `check`, `check-all`, `list`) were removed with the Python layer. The operator flow is: isolate a worktree with `writ worktree create`, implement in that tree, open a PR, optionally hand it to `babysit-pr`, and leave the merge to a human.
+- **Not unbypassable (yet).** Until the M1 hook dispatcher is registered in every flow, enforcement applies only to commands routed through `writ` deliberately. It is **opt-in, not unbypassable**. Phase 1 of the hook dispatcher is in the tree: `writ hook` admits `PreToolUse` (Bash `git`/`gh` only), `WorktreeCreate`, and `WorktreeRemove`; `writ install` writes the hook block into Claude Code settings.
+- **Not a merge tool.** The runtime rejects `git merge`, `gh pr merge`, auto-merge, and merge-queue operations. A primary interactive agent may perform one human-authorized merge only through the host connector, under the [protocol](Absolute-Safety-Guardrails#human-authorized-one-shot-merge-protocol) in `AGENTS.md`.
 
-The project implements a layered architecture that divides responsibilities between an agent skill layer, a Python orchestrator, and a Rust safety core. This separation ensures that safety-sensitive mutation rules are enforced at the binary boundary, preventing bypass via malformed prompts or orchestrator bugs. Sources: [README.md:14-25](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:142-167](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+## The problem it addresses
 
-### Architectural Layers
+Coordination is commoditized — Claude Code agent teams, `/batch`, and Cursor all decompose work and hand each agent an isolated worktree. What none of them enforce is **safe concurrent writing**: measured on 33,596 agent pull requests across 2,807 repositories, 41.7% had cross-agent textual conflicts and 84.4% of conflicts were in source code, largely structural — agents disagreeing about whether a file should exist at all ([arXiv:2607.04697](https://arxiv.org/abs/2607.04697)). `writ` fills that gap: it does not assign work, it admits writes.
 
-| Layer | Implementation | Primary Responsibilities |
-| :--- | :--- | :--- |
-| **Agent Skill** | `SKILL.md` | Portable prompts, platform guidance, and worker subagent instructions. |
-| **Python Orchestrator** | `worktrees_hives` | Work discovery, partitioning, PR babysit policy, and human-readable reporting. |
-| **Rust Core & CLI** | `wh-core`, `wh` | Worktree management, process supervision, path sandboxing, and hard safety enforcement. |
-| **External Tools** | `git`, `gh` | Version control and GitHub primitives invoked via the Rust safety layer. |
-
-Sources: [README.md:27-36](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:168-182](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-The communication between layers is handled through a CLI-first interface using versioned JSON envelopes, ensuring that the Python and Rust components can evolve independently without sharing an in-process ABI. Sources: [README.md:38-41](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:184-187](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-### Data Flow Diagram
-
-The following diagram illustrates the flow of a job from issue discovery to a merge-ready pull request.
-
-```mermaid
-flowchart TD
-    A[Operator/Issue Source] --> B[Python Discovery]
-    B --> C{Allowed Owner?}
-    C -- Yes --> D[Rust Core: wh]
-    C -- No --> E[Access Denied]
-    D --> F[Create Isolated Worktree]
-    F --> G[Spawn Worker Agent]
-    G --> H[Rust: Validate Mutations]
-    H --> I[Python: Open/Babysit PR]
-    I --> J[Human: Final Merge Decision]
-```
-The flow starts with issue discovery, proceeds through sandboxed worktree creation, agent contribution, and ends with a human merge decision. Sources: [AGENTS.md:200-210](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-## Non-Negotiable Safety Invariants
-
-The project scope is strictly defined by a set of hard safety stops that cannot be overridden by any agent or platform. Sources: [AGENTS.md:9-11](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [SKILL.md:11-13](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-
-### Prohibited Operations
-
-Agents are strictly forbidden from performing the following operations:
-*   **No Auto-Merges:** Agents must never invoke `gh pr merge`, merge APIs, or create merge commits. Sources: [README.md:46-47](https://github.com/rmems/worktree-hive/blob/main/README.md), [SKILL.md:15-22](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-*   **Force-Push Restrictions:** Bare `git push --force` or `-f` is prohibited. Only `--force-with-lease` is permitted for rebasing an agent's own assigned branch. Sources: [README.md:48-49](https://github.com/rmems/worktree-hive/blob/main/README.md), [SKILL.md:24-34](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-*   **Isolation Enforcement:** Agents must never edit files outside their assigned worktree or branch. Sources: [AGENTS.md:19-20](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [SKILL.md:46-52](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-
-### Code-Fix Budget
-To prevent runaway agents, the system enforces a "fix-cap" during the PR babysit cycle. Sources: [AGENTS.md:52-60](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [SKILL.md:36-44](https://github.com/rmems/worktree-hive/blob/main/SKILL.md)
-
-*   **Limit:** Maximum of 3 code-fix commits per PR per cycle.
-*   **Exclusions:** Merge commits from rebasing and review reply comments do not count toward the cap.
-*   **Reporting:** Once the cap is hit, the agent stops committing and reports residual issues as PR comments.
-
-## System Components & Tools
-
-The project integrates several tools to manage the development lifecycle and ensure quality. Sources: [CLAUDE.md:5-10](https://github.com/rmems/worktree-hive/blob/main/CLAUDE.md), [README.md:68-80](https://github.com/rmems/worktree-hive/blob/main/README.md)
-
-### Integrated Tooling
-
-*   **wh / wh-core (Rust):** The authoritative safety layer. It resolves sandboxed paths and rejects unsafe git/GitHub operations at the process boundary. Sources: [AGENTS.md:179-181](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md), [crates/wh-core/src/git_safe.rs:1-10](https://github.com/rmems/worktree-hive/blob/main/crates/wh-core/src/git_safe.rs)
-*   **Beads (bd):** The project's issue tracker. It tracks session claims, task dependencies, and knowledge (`bd remember`) locally in a Dolt DB. Sources: [CLAUDE.md:8-18](https://github.com/rmems/worktree-hive/blob/main/CLAUDE.md), [AGENTS.md:104-114](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-*   **GitHub CLI (gh):** Used for PR status, CI check runs, and review threads, primarily via the GitHub MCP for agent reads. Sources: [AGENTS.md:27-33](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
-
-### Repository Structure
+## Repository structure
 
 ```text
 .
-├── AGENTS.md        # Agent roles and safety boundaries
+├── AGENTS.md        # Authoritative contribution, autonomy, and safety contract
 ├── REVIEW.md        # PR lifecycle and review checklist
-├── SKILL.md         # Portable agent prompts and worker rules
+├── SKILL.md         # Portable agent procedure (guidance, not a security boundary)
+├── CLAUDE.md        # Claude-specific notes
 ├── crates/
-│   ├── wh/          # Rust CLI adapter
-│   └── wh-core/     # Safety core library (Rust)
-└── python/
-    └── src/         # Python orchestrator logic
+│   ├── writ/        # Rust CLI adapter
+│   └── writ-core/   # Safety core library (Rust) — the hard boundary
+├── docs/
+│   ├── adr/         # Architecture decisions (ADR 0001: Rust-only v1)
+│   ├── workflows/   # Safe Issue → Verified Commit / Verified Commit → PR
+│   ├── install.md   # Skill install narrative
+│   └── status-schema.md
+├── scripts/         # install-skill.sh
+└── .github/workflows/  # rust.yml, security.yml, actionlint.yml, release.yml
 ```
-Sources: [README.md:100-108](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:189-198](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
 
-## Project Scope Summary
+## Non-negotiable safety invariants
 
-The `worktrees-hives` project is focused on creating a secure, scalable foundation for AI-driven software development. Its scope is limited to the **preparation** and **monitoring** of code changes within isolated worktrees. By offloading hard safety enforcement to a Rust-based core and orchestration to a flexible Python layer, the project provides a robust environment for subagents to resolve issues while ensuring human operators retain total control over the repository's main branch. Sources: [README.md:12-25](https://github.com/rmems/worktree-hive/blob/main/README.md), [AGENTS.md:237-248](https://github.com/rmems/worktree-hive/blob/main/AGENTS.md)
+- **Never merge autonomously.** Only a primary interactive agent may execute a one-shot merge, and only after a human explicitly approves that exact PR through the authorization protocol.
+- **Never enable auto-merge or a merge queue.**
+- **Never use bare `git push --force`/`-f`.** Only `--force-with-lease`, and only for rebasing your own branch.
+- **Never edit outside** a job's assigned worktree or branch.
+- **Process stacked PRs** from the bottom of the stack upward.
 
 ---
 
-*Last updated: 2026-08-01*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/worktree-hive) · package tip `bc29291` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*

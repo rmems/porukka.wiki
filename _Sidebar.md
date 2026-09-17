@@ -1,25 +1,28 @@
-**worktree-hive**
+**writ** — v0.2.0
 
 [Home](Home)
 - [Overview](Overview)
-
 - [Introduction & Project Scope](Introduction-and-Project-Scope)
 - [Setup and Installation](Setup-and-Installation)
+- [Skill Install (clone & symlink)](Skill-Install)
+- [Commands Reference](Commands-Reference)
+
 - [Allowlist & Configuration](Allowlist-and-Configuration)
-- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 - [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities)
 - [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
+- [ADR 0001: Rust-only v1 runtime](ADR-0001-Rust-Only-V1-Runtime)
 - [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation)
 - [Safe Git Execution Policy](Safe-Git-Execution-Policy)
+- [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1)
 - [Job Discovery & Partitioning](Job-Discovery-and-Partitioning)
 - [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
+- [Fork PR Head Import](Fork-PR-Head-Import)
 - [PR Babysitting Loop](PR-Babysitting-Loop)
 - [Stacked PR Order Processing](Stacked-PR-Order-Processing)
-- [CI Monitoring & Taxonomy](CI-Monitoring-and-Taxonomy)
+- [CI Monitoring](CI-Monitoring)
+- [Binary Releases](Binary-Releases)
 - [Rust Worktree Management](Rust-Worktree-Management)
 - [Process Supervision](Process-Supervision)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
-- [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
 - [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 - [Durable Job State Tracking](Durable-Job-State-Tracking)
 - [Active Job Watchlist](Active-Job-Watchlist)
@@ -31,8 +34,13 @@
 - [Beads Session Tracking](Beads-Session-Tracking)
 - [Code Review Guidelines](Code-Review-Guidelines)
 - [Rust Testing Gates](Rust-Testing-Gates)
-- [Python Testing Suite](Python-Testing-Suite)
 - [Error Handling Matrix](Error-Handling-Matrix)
+
+### Retired (Python era)
+- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
+- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
+- [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
+- [Python Testing Suite](Python-Testing-Suite)
 
 ### Package
 - [Package README](Package-README)
@@ -44,6 +52,4 @@
 - [CLAUDE](CLAUDE)
 
 ---
-*Cubic AI Wiki*
-*Grok Build: Grok 4.5 (high)*
-*tip `bc29291`*
+*v0.2.0 · main @ `a3d0d57` · refreshed 2026-09-16 by KAI*

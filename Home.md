@@ -1,57 +1,64 @@
-# worktree-hive
+# writ
 
-Multi-platform foundation for turning issues into pull requests and babysitting those PRs with isolated subagents. **Never auto-merges** — prepares PRs for a human merge decision.
+A Rust safety core for coding-agent fleets: isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**.
+
+Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agent host how to spawn them. The installed companion `babysit-pr` skill can watch a pull request until it is merge-ready. **A human still merges** — `writ` exposes no merge path, auto-merge, or merge queue.
 
 | | |
 |--|--|
-| **Version** | 0.1.0 |
-| **Tip (main)** | `bc29291` |
-| **License** | See repo |
-| **Repo** | https://github.com/rmems/worktree-hive |
-| **Live wiki** | https://github.com/rmems/worktree-hive/wiki |
-| **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/worktree-hive |
+| **Version** | 0.2.0 |
+| **Tip (main)** | `a3d0d57` |
+| **License** | Apache-2.0 |
+| **Repo** | https://github.com/rmems/writ |
+| **Live wiki** | https://github.com/rmems/writ/wiki |
 
-## Attribution
-
-- **Maintained by:** Grok Build: Grok 4.5 (high)
-- **Primary outline source:** Cubic AI Wiki — exported and mirrored into this GitHub wiki
-- **Package source of truth:** https://github.com/rmems/worktree-hive @ `bc29291`
+> [!IMPORTANT]
+> **Renamed and re-architected since this wiki froze.** The project was previously
+> named `worktree-hive` / `worktrees-hives` with a `wh` binary and a Python
+> orchestration layer. The rename to `writ` (#145) and the removal of the Python
+> layer (#144) both landed; v1 is **Rust-only** per
+> [ADR 0001](ADR-0001-Rust-Only-V1-Runtime). Python-era pages below are marked
+> **retired** and kept only as history.
 
 ## Start Here
 
 | Page | Description |
 |------|-------------|
 | [Overview](Overview) | Short hub map |
-| [Introduction & Project Scope](Introduction-and-Project-Scope) | Cubic `page-intro` |
-| [Setup and Installation](Setup-and-Installation) | Cubic `page-setup` |
-| [Allowlist & Configuration](Allowlist-and-Configuration) | Cubic `page-config` |
-| [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture) | Cubic `page-hybrid-arch` |
-| [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities) | Cubic `page-component-bounds` |
-| [Absolute Safety Guardrails](Absolute-Safety-Guardrails) | Cubic `page-safety-rules` |
-| [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation) | Cubic `page-sandboxing` |
-| [Safe Git Execution Policy](Safe-Git-Execution-Policy) | Cubic `page-git-safe` |
-| [Job Discovery & Partitioning](Job-Discovery-and-Partitioning) | Cubic `page-discovery` |
-| [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline) | Cubic `page-issue-to-pr` |
+| [Introduction & Project Scope](Introduction-and-Project-Scope) | What writ is and is not |
+| [Setup and Installation](Setup-and-Installation) | Binary + skill install |
+| [Commands Reference](Commands-Reference) | `writ status|jobs|git-safe|gh-safe|supervisor|worktree|hook|install` |
+| [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities) | Enforcement vs coordination layers |
+| [Absolute Safety Guardrails](Absolute-Safety-Guardrails) | Non-negotiable rules + merge protocol |
+| [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation) | Worktree root, segment validation |
+| [Safe Git Execution Policy](Safe-Git-Execution-Policy) | `git-safe` / `gh-safe` allowlists |
+| [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1) | `writ hook` / `writ install` admission control |
+| [Rust Worktree Management](Rust-Worktree-Management) | Exact-base create, start-point refs, fork PR import |
+| [Process Supervision](Process-Supervision) | `writ supervisor run --timeout` |
+| [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol) | `--json` envelope schema |
 
 ## All pages
 
 - [Introduction & Project Scope](Introduction-and-Project-Scope)
 - [Setup and Installation](Setup-and-Installation)
+- [Skill Install (clone & symlink)](Skill-Install)
+- [Commands Reference](Commands-Reference)
 - [Allowlist & Configuration](Allowlist-and-Configuration)
-- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture)
 - [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities)
 - [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
+- [ADR 0001: Rust-only v1 runtime](ADR-0001-Rust-Only-V1-Runtime)
 - [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation)
 - [Safe Git Execution Policy](Safe-Git-Execution-Policy)
+- [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1)
 - [Job Discovery & Partitioning](Job-Discovery-and-Partitioning)
 - [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
+- [Fork PR Head Import](Fork-PR-Head-Import)
 - [PR Babysitting Loop](PR-Babysitting-Loop)
 - [Stacked PR Order Processing](Stacked-PR-Order-Processing)
-- [CI Monitoring & Taxonomy](CI-Monitoring-and-Taxonomy)
+- [CI Monitoring](CI-Monitoring)
+- [Binary Releases](Binary-Releases)
 - [Rust Worktree Management](Rust-Worktree-Management)
 - [Process Supervision](Process-Supervision)
-- [Python Orchestrator Runtime](Python-Orchestrator-Runtime)
-- [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge)
 - [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 - [Durable Job State Tracking](Durable-Job-State-Tracking)
 - [Active Job Watchlist](Active-Job-Watchlist)
@@ -63,8 +70,14 @@ Multi-platform foundation for turning issues into pull requests and babysitting 
 - [Beads Session Tracking](Beads-Session-Tracking)
 - [Code Review Guidelines](Code-Review-Guidelines)
 - [Rust Testing Gates](Rust-Testing-Gates)
-- [Python Testing Suite](Python-Testing-Suite)
 - [Error Handling Matrix](Error-Handling-Matrix)
+
+## Retired (Python era — kept as history)
+
+- [Python Orchestrator Runtime](Python-Orchestrator-Runtime) — removed in v0.2.0 (#144)
+- [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture) — removed in v0.2.0 (#144)
+- [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge) — removed in v0.2.0 (#144)
+- [Python Testing Suite](Python-Testing-Suite) — removed in v0.2.0 (#144)
 
 ## Package & source mirrors
 
@@ -79,28 +92,26 @@ Multi-platform foundation for turning issues into pull requests and babysitting 
 ## Quick architecture
 
 ```text
-Agent skill / SKILL.md
+Agent host (loads SKILL.md)
         |
+        | intent and operator context
         v
-Python orchestrator (worktrees_hives)
-        | wh subprocess + JSON envelope v1
-        v
-Rust CLI (wh) / wh-core  — hard safety
+Claude Code hooks (PreToolUse, WorktreeCreate, WorktreeRemove)  — Phase 1
         |
+        | hook JSON on stdin; exit 2 blocks
+        v
+Rust binary: writ -> writ-core  — hard safety boundary
+        |
+        | allowlisted subprocess operations
         v
 git / gh / OS
 ```
 
-## Sources
-
-- Package: https://github.com/rmems/worktree-hive @ `bc29291`
-- Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/worktree-hive
-- Conventions: project `llm-wiki-skill` + `SCHEMA.md`
-- Mirrored by: Grok Build: Grok 4.5 (high)
-
+Until the M1 hooks land in every flow, enforcement applies only to commands routed
+through `writ` deliberately — it is **opt-in, not unbypassable**. See
+[Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
 
 ---
 
-*Last updated: 2026-08-01*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/worktree-hive) · package tip `bc29291` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
