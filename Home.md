@@ -1,5 +1,7 @@
 # writ
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/writ?branch=main)
+
 A Rust safety core for coding-agent fleets: isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**.
 
 Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agent host how to spawn them. The installed companion `babysit-pr` skill can watch a pull request until it is merge-ready. **A human still merges** — `writ` exposes no merge path, auto-merge, or merge queue.
