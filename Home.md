@@ -1,5 +1,8 @@
 # writ
 
+![Banner](images/banner.jpg)
+
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/writ?branch=main)
 
 A **Rust-first, provider-neutral coordination layer for parallel coding agents**. Harnesses (Cursor, Claude Code, Codex, plain `git worktree add`) spawn workers and create their checkouts; `writ` records who owns which task, branch, and checkout in a shared same-host SQLite store, lets workers declare paths and exchange intent/help/handoff messages, and supplies bounded process supervision plus local integrity helpers for `git` and `gh`.
