@@ -2,42 +2,41 @@
 
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/writ?branch=main)
 
-A Rust safety core for coding-agent fleets: isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**.
+A **Rust-first, provider-neutral coordination layer for parallel coding agents**. Harnesses (Cursor, Claude Code, Codex, plain `git worktree add`) spawn workers and create their checkouts; `writ` records who owns which task, branch, and checkout in a shared same-host SQLite store, lets workers declare paths and exchange intent/help/handoff messages, and supplies bounded process supervision plus local integrity helpers for `git` and `gh`.
 
-Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agent host how to spawn them. The installed companion `babysit-pr` skill can watch a pull request until it is merge-ready. **A human still merges** — `writ` exposes no merge path, auto-merge, or merge queue.
+GitHub stays the authority for source, PRs, reviews, checks, and protected-branch merges. Linear is an optional task tracker. `writ` is neither a merge tool nor a task scheduler.
 
 | | |
 |--|--|
-| **Version** | 0.2.0 |
-| **Tip (main)** | `a3d0d57` |
+| **Version** | 0.2.0 (`Cargo.toml`; no newer tag) |
+| **Tip (main)** | `ce57005` |
+| **Toolchain** | Rust 1.97.1 (`rust-toolchain.toml`) |
 | **License** | Apache-2.0 |
 | **Repo** | https://github.com/rmems/writ |
 | **Live wiki** | https://github.com/rmems/writ/wiki |
 
 > [!IMPORTANT]
-> **Renamed and re-architected since this wiki froze.** The project was previously
-> named `worktree-hive` / `worktrees-hives` with a `wh` binary and a Python
-> orchestration layer. The rename to `writ` (#145) and the removal of the Python
-> layer (#144) both landed; v1 is **Rust-only** per
-> [ADR 0001](ADR-0001-Rust-Only-V1-Runtime). Python-era pages below are marked
-> **retired** and kept only as history.
+> **The architecture changed since the v0.2.0 wiki (main @ `a3d0d57`).**
+> - **Managed worktree lifecycle retired** (#199, RM-1711). Harnesses own checkout creation and deletion; `writ worktree register` records an existing checkout. `worktree create|remove|prune` are deprecated compatibility paths.
+> - **"No runtime merge path" retired.** Local `git merge` into the assigned branch is allowed (#197), and remote `gh pr merge` / `ready` / `update-branch` are admitted for allowed owners (#221). GitHub decides remote permissions; the operator decides whether an agent may merge.
+> - **Coordination state is real now:** lease store with crash recovery (#203, #202, #224), `writ status` v2 snapshot (#201), `writ watchlist` view (#200), and `writ coord` claims/messages/handoff.
+> - **Tracker and checkpoint gates removed** (#215, #221). Beads integration is gone; Linear is optional (#205).
+> - Python-era pages remain **retired** history (#144).
 
-## Start Here
+## Start here
 
 | Page | Description |
 |------|-------------|
 | [Overview](Overview) | Short hub map |
-| [Introduction & Project Scope](Introduction-and-Project-Scope) | What writ is and is not |
-| [Setup and Installation](Setup-and-Installation) | Binary + skill install |
-| [Commands Reference](Commands-Reference) | `writ status|jobs|git-safe|gh-safe|supervisor|worktree|hook|install` |
-| [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities) | Enforcement vs coordination layers |
-| [Absolute Safety Guardrails](Absolute-Safety-Guardrails) | Non-negotiable rules + merge protocol |
-| [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation) | Worktree root, segment validation |
-| [Safe Git Execution Policy](Safe-Git-Execution-Policy) | `git-safe` / `gh-safe` allowlists |
-| [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1) | `writ hook` / `writ install` admission control |
-| [Rust Worktree Management](Rust-Worktree-Management) | Exact-base create, start-point refs, fork PR import |
-| [Process Supervision](Process-Supervision) | `writ supervisor run --timeout` |
-| [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol) | `--json` envelope schema |
+| [Introduction & Project Scope](Introduction-and-Project-Scope) | What writ does and does not do |
+| [Setup and Installation](Setup-and-Installation) | Binary + optional skill |
+| [Commands Reference](Commands-Reference) | Full `writ` surface, exit codes, persistence |
+| [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities) | Harness vs writ vs GitHub, with a flow diagram |
+| [Rust Worktree Management](Rust-Worktree-Management) | Checkout registration; deprecated managed lifecycle |
+| [Lease Store & Crash Recovery](Lease-Store-and-Crash-Recovery) | `leases.db`, `writ lease inspect|reconcile` |
+| [Coordination Claims & Handoff](Coordination-Claims-and-Handoff) | `writ coord` announce/send/ack/pause/handoff |
+| [Safe Git Execution Policy](Safe-Git-Execution-Policy) | `git-safe` / `gh-safe` checks |
+| [Process Supervision](Process-Supervision) | `writ supervisor run` timeout policy |
 
 ## All pages
 
@@ -52,30 +51,33 @@ Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agen
 - [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation)
 - [Safe Git Execution Policy](Safe-Git-Execution-Policy)
 - [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1)
+- [Rust Worktree Management](Rust-Worktree-Management)
+- [Lease Store & Crash Recovery](Lease-Store-and-Crash-Recovery)
+- [Coordination Claims & Handoff](Coordination-Claims-and-Handoff)
+- [Durable Job State Tracking](Durable-Job-State-Tracking)
+- [Active Job Watchlist](Active-Job-Watchlist)
+- [Process Supervision](Process-Supervision)
+- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
 - [Job Discovery & Partitioning](Job-Discovery-and-Partitioning)
 - [Issue to Pull Request Pipeline](Issue-to-Pull-Request-Pipeline)
 - [Fork PR Head Import](Fork-PR-Head-Import)
 - [PR Babysitting Loop](PR-Babysitting-Loop)
 - [Stacked PR Order Processing](Stacked-PR-Order-Processing)
 - [CI Monitoring](CI-Monitoring)
+- [CI Classification Taxonomy](CI-Classification-Taxonomy)
 - [Binary Releases](Binary-Releases)
-- [Rust Worktree Management](Rust-Worktree-Management)
-- [Process Supervision](Process-Supervision)
-- [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol)
-- [Durable Job State Tracking](Durable-Job-State-Tracking)
-- [Active Job Watchlist](Active-Job-Watchlist)
 - [Agent Skills & Integration](Agent-Skills-and-Integration)
 - [Agent Attribution Logging](Agent-Attribution-Logging)
 - [Safe Subagent Prompts](Safe-Subagent-Prompts)
 - [Runtime Paths & Data Dirs](Runtime-Paths-and-Data-Dirs)
 - [Deployment & Permissions](Deployment-and-Permissions)
-- [Beads Session Tracking](Beads-Session-Tracking)
 - [Code Review Guidelines](Code-Review-Guidelines)
 - [Rust Testing Gates](Rust-Testing-Gates)
 - [Error Handling Matrix](Error-Handling-Matrix)
 
-## Retired (Python era — kept as history)
+## Retired (kept as history)
 
+- [Beads Session Tracking](Beads-Session-Tracking) — Beads integration removed (#221, #215)
 - [Python Orchestrator Runtime](Python-Orchestrator-Runtime) — removed in v0.2.0 (#144)
 - [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture) — removed in v0.2.0 (#144)
 - [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge) — removed in v0.2.0 (#144)
@@ -94,26 +96,23 @@ Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agen
 ## Quick architecture
 
 ```text
-Agent host (loads SKILL.md)
-        |
-        | intent and operator context
+Harness (Cursor / Claude Code / Codex / git)
+        |  creates workers and checkouts
         v
-Claude Code hooks (PreToolUse, WorktreeCreate, WorktreeRemove)  — Phase 1
+writ worktree register  |  optional Claude Code hooks (PreToolUse, SubagentStart/Stop)
         |
-        | hook JSON on stdin; exit 2 blocks
         v
-Rust binary: writ -> writ-core  — hard safety boundary
+Rust binary: writ -> writ-core
+   SQLite leases.db (leases, agents, coord_claims, coord_messages) — same host
+   local integrity checks for git/gh; process supervision
         |
-        | allowlisted subprocess operations
         v
-git / gh / OS
+git / gh / OS  ->  GitHub (source, PRs, reviews, checks, merges)
 ```
 
-Until the M1 hooks land in every flow, enforcement applies only to commands routed
-through `writ` deliberately — it is **opt-in, not unbypassable**. See
-[Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
+Helpers and hooks are **opt-in**. They do not recursively inspect host scripts or opaque API payloads; harness permissions and GitHub authorization remain authoritative.
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

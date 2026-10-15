@@ -1,22 +1,24 @@
-<!-- package source=CLAUDE.md — mirrored from repo main @ a3d0d57, refreshed 2026-09-16 by KAI -->
+<!-- package source=CLAUDE.md — mirrored from repo main @ ce57005, refreshed 2026-10-14 by Wiki Keeper (Grok Bot) -->
 
 # Project Instructions for AI Agents
 
 This file provides instructions and context for AI coding agents working on this project.
 
+`writ` is a Rust-first, provider-neutral coordination layer for parallel coding agents: harnesses own worker and checkout lifecycle, and `writ` supplies shared coordination state (identity, ownership leases, declared paths, messages, handoff, recovery). GitHub is the source/PR/review/checks authority; Linear is the task tracker used by this repository's maintainers.
+
 ## Repository policy
 
-[`AGENTS.md`](AGENTS.md) is the authoritative contribution, autonomy, attribution, review, validation, Beads, session-completion, and merge-safety contract. Claude agents must read it before mutating work. Do not duplicate that common contract here.
+[`AGENTS.md`](AGENTS.md) is the authoritative contribution, autonomy, attribution, review, validation, and session-completion contract. Claude agents must read it before mutating work. Do not duplicate that common contract here.
 
 Use these `AGENTS.md` sections as the single source of truth:
 
-- [Beads Issue Tracker](AGENTS.md#beads-issue-tracker)
 - [Session Completion](AGENTS.md#session-completion)
 - [Attribution semantics](AGENTS.md#attribution-semantics)
-- [Human-authorized one-shot merge protocol](AGENTS.md#human-authorized-one-shot-merge-protocol)
+- [Local collaboration](AGENTS.md#local-collaboration-allowed)
+- [Remote GitHub merges](AGENTS.md#remote-github-merges)
 
-Interactive PR monitoring belongs to the installed companion `babysit-pr` skill. That skill is portable operator guidance, not a security boundary. Rust `writ-core` remains the hard code-enforced boundary for worktree, branch, path, process, push, runtime no-merge, auto-merge, and merge-queue controls.
+Interactive PR monitoring belongs to the installed companion `babysit-pr` skill. That skill is portable operator guidance, not a security boundary. Rust `writ-core` provides local integrity and coordination helpers. GitHub owns remote authorization. Missing optional helpers do not block contribution.
 
 ## Claude-specific delegation
 
-When Claude delegates writable work, give each worker its own `writ`-created assigned worktree and branch. The controller coordinates results and retains publication authority; it never gives two writable workers a shared worktree. Use the portable worker prompt and lifecycle in [`SKILL.md`](SKILL.md), and the shared review checklist in [`REVIEW.md`](REVIEW.md).
+Read-only helpers may share the current checkout. Give independent writers separate assigned checkouts and branches; reuse suitable harness-owned checkouts. Register them when using writ shared coordination. The controller coordinates results and retains publication authority; it never gives two writable workers a shared worktree. Use the portable worker prompt and lifecycle in [`SKILL.md`](SKILL.md), and the shared review checklist in [`REVIEW.md`](REVIEW.md).

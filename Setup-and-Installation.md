@@ -1,6 +1,6 @@
 # Setup and Installation
 
-Two pieces: the **binary** (enforcement) and the **skill** (portable agent procedure). Install both. Neither is a substitute for the other.
+Two pieces: the **binary** (coordination and process helpers) and the **skill** (optional portable agent guidance). Ordinary contribution to a repository does not require installing either helper (`README.md` @ `ce57005`).
 
 ## Prerequisites
 
@@ -62,9 +62,15 @@ Then confirm the agent host lists a `writ` skill (the exact UI depends on the ho
 
 Skill directories are not standardized. Common roots include `~/.agents/skills`, `~/.claude/skills`, and a project-local skills folder. Cursor, Cline, Codex, and Claude Code each resolve skills differently. This page documents the `~/.agents/skills/writ` primary path only. Point a copy or symlink of this repository at whichever root your host actually scans. A full install matrix is out of scope here ([RM-18](https://linear.app/rpd-34/issue/RM-18)).
 
+## Optional: shared lease store and hooks
+
+- `writ worktree register` in each harness-created checkout joins the same-host lease store (default `{user_data}/writ/leases.db`, override `WRIT_LEASE_PATH`) — see [Lease Store and Crash Recovery](Lease-Store-and-Crash-Recovery).
+- Set `WRIT_ALLOWED_OWNERS` (or pass `--allowed-owners`) before using `gh-safe`, `coord`, or `watchlist check`; an empty list denies — see [Allowlist & Configuration](Allowlist-and-Configuration).
+- `writ install` registers Claude Code hooks opt-in — see [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
+
 ## Contributor quality gates
 
-These are canonical, and external analyzers are advisory until reproduced:
+Run before a readiness claim (checkpoints may report focused checks instead):
 
 ```bash
 cargo fmt --all -- --check
@@ -74,5 +80,5 @@ cargo test --workspace
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

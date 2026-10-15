@@ -1,57 +1,71 @@
 # Introduction & Project Scope
 
-`writ` is a **Rust safety core for coding-agent fleets**: isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**.
+`writ` is a **Rust-first, provider-neutral coordination layer for parallel coding agents**. Cursor, Claude Code, Codex, and similar harnesses already spawn workers and give each one an isolated checkout. What they do not share is coordination: who owns which task, branch, and worktree; what paths each worker intends to touch; who is blocked on whom; and how to hand work off without losing WIP. `writ` supplies that layer.
 
-Workers run in one worktree each. The portable [`SKILL.md`](SKILL) tells an agent host how to spawn them. The installed companion `babysit-pr` skill can watch a pull request until it is merge-ready. **A human still merges** — `writ` exposes no merge path, auto-merge, or merge queue.
+## What writ does
 
-> [!IMPORTANT]
-> This repository is **mid-pivot**. It is becoming `writ` — the enforcement and admission-control layer for agent fleets. The crate rename and the GitHub repository rename have both landed under milestone M2. See [#1](https://github.com/rmems/writ/issues/1) for the product epic and [#124](https://github.com/rmems/writ/issues/124) for the current phase (hook enforcement).
+- **Identity and ownership.** Registers checkouts, branches, heads, and agents in a shared SQLite store (`leases.db`) and tracks ownership with lease rows. See [Lease Store & Crash Recovery](Lease-Store-and-Crash-Recovery).
+- **Visibility.** `writ status` / `writ jobs` (v2 snapshot) and `writ watchlist` show live collaboration state. Declared paths surface overlap early; overlap on separate branches is advisory, not a freeze.
+- **Communication.** `writ coord` records intent, overlap, help, dependency, blocker, handoff, and ack messages. See [Coordination Claims & Handoff](Coordination-Claims-and-Handoff).
+- **Recovery.** Pauses, timeouts, and stale leases are handoff events that preserve WIP and branch history.
+- **Local integration.** `git merge`, `rebase`, and `cherry-pick` of peer work into the assigned branch are normal collaboration tools (#197).
+- **Bounded execution.** `writ supervisor run` contains child processes with hard, idle, and grace timeouts. See [Process Supervision](Process-Supervision).
 
-## What writ is
+## What writ does not do
 
-- **Admission control for writes.** `writ` does not assign work. It **admits writes**: worktree isolation with exact-base identity, allowlisted `git`/`gh` mutations, path sandboxing, and supervised process execution.
-- **One binary, two layers.** `writ` (CLI) parses arguments and maps policy failures to exit code 2; `writ-core` is the reusable library and hard enforcement boundary. Git is always invoked as a subprocess — never libgit2.
-- **A portable skill, not a runtime.** `SKILL.md` is platform-neutral procedure for agent hosts (Claude Code agent teams, `/batch`, Cursor, Codex). It is guidance, not a security boundary.
+- **Own worker lifecycles.** Harnesses create and delete checkouts. `writ worktree register` records one; it never creates, moves, fetches, resets, or deletes it. The old managed lifecycle (`worktree create|remove|prune`) is deprecated (#199).
+- **Assign work.** Task decomposition and scheduling belong to the manager agent and the tracker.
+- **Replace GitHub or Linear.** GitHub is the source, PR, review, checks, and protected-branch merge authority. Linear is optional (#205).
+- **Act as a sandbox or a merge authority.** Helpers and hooks are opt-in, do not recursively inspect host scripts or opaque API payloads, and do not form a second GitHub permission system.
+- **Coordinate across hosts.** SQLite coordination is same-host only.
 
-## What writ is not
+## Product status (from README at `ce57005`)
 
-- **Not an orchestrator.** Scaffold-era hive verbs (`discover`, `add`, `check`, `check-all`, `list`) were removed with the Python layer. The operator flow is: isolate a worktree with `writ worktree create`, implement in that tree, open a PR, optionally hand it to `babysit-pr`, and leave the merge to a human.
-- **Not unbypassable (yet).** Until the M1 hook dispatcher is registered in every flow, enforcement applies only to commands routed through `writ` deliberately. It is **opt-in, not unbypassable**. Phase 1 of the hook dispatcher is in the tree: `writ hook` admits `PreToolUse` (Bash `git`/`gh` only), `WorktreeCreate`, and `WorktreeRemove`; `writ install` writes the hook block into Claude Code settings.
-- **Not a merge tool.** The runtime rejects `git merge`, `gh pr merge`, auto-merge, and merge-queue operations. A primary interactive agent may perform one human-authorized merge only through the host connector, under the [protocol](Absolute-Safety-Guardrails#human-authorized-one-shot-merge-protocol) in `AGENTS.md`.
-
-## The problem it addresses
-
-Coordination is commoditized — Claude Code agent teams, `/batch`, and Cursor all decompose work and hand each agent an isolated worktree. What none of them enforce is **safe concurrent writing**: measured on 33,596 agent pull requests across 2,807 repositories, 41.7% had cross-agent textual conflicts and 84.4% of conflicts were in source code, largely structural — agents disagreeing about whether a file should exist at all ([arXiv:2607.04697](https://arxiv.org/abs/2607.04697)). `writ` fills that gap: it does not assign work, it admits writes.
+| Area | Today |
+|---|---|
+| `writ` CLI (`git-safe`, `gh-safe`, `worktree`, `supervisor`, `status`, `attribution`) | Implemented |
+| Checkout registration (`worktree register/unregister/inspect/list`) | Implemented; managed `create`/`remove`/`prune` deprecated |
+| Claude Code hook dispatcher / `writ install` | Implemented; live burn-in status unverified ([#124](https://github.com/rmems/writ/issues/124), see #227) |
+| SQLite lease store, agent registry, crash consistency | Implemented |
+| Same-host claims / messages, declared paths, handoff | Implemented |
+| Path-scoped admission, lease budgets | Planned ([#167](https://github.com/rmems/writ/issues/167)) |
+| Owner-allowlist enforcement | Enforced in `writ-core` ([#146](https://github.com/rmems/writ/issues/146), #191) |
 
 ## Repository structure
 
 ```text
 .
-├── AGENTS.md        # Authoritative contribution, autonomy, and safety contract
-├── REVIEW.md        # PR lifecycle and review checklist
-├── SKILL.md         # Portable agent procedure (guidance, not a security boundary)
-├── CLAUDE.md        # Claude-specific notes
+├── AGENTS.md          # Authoritative contribution and safety contract
+├── CLAUDE.md          # Claude-specific delegation notes (defers to AGENTS.md)
+├── CONTRIBUTING.md    # Issue templates and canonical labels
+├── REVIEW.md          # PR lifecycle and review checklist
+├── SKILL.md           # Portable agent procedure (guidance, not a security boundary)
 ├── crates/
-│   ├── writ/        # Rust CLI adapter
-│   └── writ-core/   # Safety core library (Rust) — the hard boundary
+│   ├── writ/          # CLI adapter (main.rs, coord.rs, lease.rs, watchlist.rs, store.rs)
+│   └── writ-core/     # Library: checkout, lease, coord, git_safe, hook, supervisor,
+│                      #   timeout_policy, watchlist, ci_taxonomy, attribution, status …
 ├── docs/
-│   ├── adr/         # Architecture decisions (ADR 0001: Rust-only v1)
-│   ├── workflows/   # Safe Issue → Verified Commit / Verified Commit → PR
-│   ├── install.md   # Skill install narrative
-│   └── status-schema.md
-├── scripts/         # install-skill.sh
-└── .github/workflows/  # rust.yml, security.yml, actionlint.yml, release.yml
+│   ├── adr/           # ADR 0001
+│   ├── workflows/     # Task → tested commit; tested commit → PR handoff
+│   ├── examples/      # Captured JSON envelopes
+│   ├── cli-contract.md, status-schema.md, watchlist-schema.md,
+│   ├── timeout-policy.md, ci-taxonomy.md, hook-boundary.md, install.md
+├── scripts/           # install-skill.sh
+└── .github/workflows/ # rust.yml, security.yml, actionlint.yml, release.yml
 ```
 
-## Non-negotiable safety invariants
+## Non-negotiable safety (AGENTS.md)
 
-- **Never merge autonomously.** Only a primary interactive agent may execute a one-shot merge, and only after a human explicitly approves that exact PR through the authorization protocol.
-- **Never enable auto-merge or a merge queue.**
-- **Never use bare `git push --force`/`-f`.** Only `--force-with-lease`, and only for rebasing your own branch.
-- **Never edit outside** a job's assigned worktree or branch.
-- **Process stacked PRs** from the bottom of the stack upward.
+- Preserve another worker's checkout, branch, and uncommitted changes; never seize a live assignment.
+- Never bare `git push --force` / `-f`; `--force-with-lease` only for an authorized rewrite of your own branch.
+- Keep edits within the assigned checkout and scope; verify repository and branch identity first.
+- Never fabricate a pushed SHA, a passing check, a completed handoff, or a merge.
+- Preserve commit attribution.
+- Process stacked PRs bottom-up.
+
+See [Absolute Safety Guardrails](Absolute-Safety-Guardrails).
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

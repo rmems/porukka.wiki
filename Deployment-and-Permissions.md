@@ -2,44 +2,50 @@
 
 ## What deploys
 
-Two pieces: the **binary** (enforcement) and the **skill** (portable agent procedure). See [Setup and Installation](Setup-and-Installation) and [Skill Install (clone & symlink)](Skill-Install).
+Two pieces: the **binary** (helpers and coordination) and the **skill** (portable agent procedure). See [Setup and Installation](Setup-and-Installation) and [Skill Install (clone & symlink)](Skill-Install).
 
-- **Binary:** build from a source clone (`cargo build --workspace`, `cargo install --path crates/writ`). The crates.io name `writ` is taken by an unrelated project (no crates.io package); GitHub releases v0.1.0/v0.2.0 shipped no binaries (fixed in #151 — see [Binary Releases](Binary-Releases)).
-- **Skill:** symlink the clone into an agent skill root so `<root>/writ/SKILL.md` resolves.
-- **Hooks (Phase 1):** `writ install` writes the hook block into `.claude/settings.json` so Claude Code admits `PreToolUse` (Bash `git`/`gh` only), `WorktreeCreate`, and `WorktreeRemove` through the Rust boundary. See [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
+- **Binary:** build from a source clone (`cargo build --workspace`, `cargo install --path crates/writ`). The crates.io name `writ` belongs to an unrelated project. GitHub releases v0.1.0 / v0.2.0 shipped no binary assets; the release workflow was fixed afterwards (#151) — see [Binary Releases](Binary-Releases).
+- **Skill:** optional; symlink the clone into an agent skill root so `<root>/writ/SKILL.md` resolves.
+- **Hooks (opt-in):** `writ install` writes `PreToolUse` matchers for `Bash(git *)` and `Bash(gh *)` plus `SubagentStart` / `SubagentStop` into `.claude/settings.json`, preserving unrelated user hooks. It does **not** register `WorktreeCreate` / `WorktreeRemove`; `writ hook` handles those events as coordination-only if a host sends them. Shared settings stay unregistered pending the [#124](https://github.com/rmems/writ/issues/124) burn-in (#227). See [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
 
 ## Permissions model
 
-Permissions are not managed through a traditional RBAC system. Safety comes from layered enforcement:
+There is no RBAC system. `AGENTS.md` assigns remote authorization to GitHub and execution permissions to the harness; writ adds local integrity and repository-target checks when its helpers are used.
 
 | Layer | Responsibility | Security role |
 |---|---|---|
-| **Agent skill (`SKILL.md`)** | When to discover work, spawn workers, run the issue→PR pipeline | Portable guidance; not a security boundary |
-| **Companion `babysit-pr` skill** | Interactive PR monitoring to merge-ready | Operator guidance; not a security boundary |
-| **Rust core (`writ-core`)** | Path sandboxing, branch verification, CLI allowlisting, no-merge hard stops | Authoritative safety layer; hard enforcement at the process boundary |
-| **Interactive host connector** | The only agent-side one-shot merge path, gated by the current human instruction and live preflight | Not exposed to workers or the unattended runtime |
+| **Agent skill (`SKILL.md`)** | Procedure for discovery, workers, issue → PR, attribution | Guidance; not a security boundary |
+| **Companion `babysit-pr` skill** | Interactive PR monitoring to merge-ready | Guidance; not a security boundary |
+| **Rust core (`writ-core`)** | Git/gh allowlists, force-push and WIP checks, branch binding, owner allowlist, lease/coord ownership | Enforced at the writ process boundary, only on paths that go through writ |
+| **GitHub** | Repository rules, reviews, checks, merge permissions | Remote authority |
 
-### Core prohibitions (deny-by-default)
+Writ is not a recursive shell sandbox: host scripts and opaque API payloads can act beyond argv inspection.
 
-- **Merges:** `gh pr merge`, `gh pr merge --auto`, `git merge`, GraphQL `mergePullRequest`, REST `PUT /repos/.../merge` — never permitted through the runtime.
-- **Force pushes:** bare `git push --force` / `-f` forbidden; `--force-with-lease` only, for rebasing the agent's own assigned branch.
-- **API access:** `gh api` is excluded from the allowlist.
-- **Worktree/branch isolation:** each job edits only its assigned branch and isolated worktree.
+### Core rules enforced by writ helpers
 
-### Allowlisted git subcommands
+- **Force pushes:** bare `git push --force` / `-f` → `BARE_FORCE_PUSH`; `--force-with-lease` is the only rewrite path. `+refspec`, `--mirror`, `--delete`, `--prune`, `--all` are rejected.
+- **Local integration:** `git merge`, `cherry-pick`, `rebase` are allowed into the assigned branch; dirty-tree merge/pull → `MERGE_BLOCKED`; `mergetool` blocked.
+- **Checkout changes via gh:** `gh pr checkout`, branch-deleting `pr merge` / `pr close`, `issue develop --checkout` → `MERGE_BLOCKED`.
+- **Remote PR actions:** `gh pr merge`, `ready`, `update-branch` are admitted (#221); GitHub decides.
+- **Owners:** explicit targets must be on the configured allowlist → `OWNER_NOT_ALLOWED`.
 
-```rust
-const ALLOWED_GIT_SUBCOMMANDS: &[&str] = &[
-    "add", "branch", "checkout", "cherry-pick", "clean", "clone", "commit",
-    "config", "diff", "fetch", "log", "ls-files", "ls-remote", "merge-base",
-    "mv", "pull", "push", "rebase", "remote", "reset", "restore", "rev-parse",
-    "rm", "show", "stash", "status", "switch", "tag",
-];
+### Allowlisted git subcommands (`git_safe/mod.rs` @ `ce57005`)
+
+```text
+add branch checkout cherry-pick clean clone commit config diff fetch log
+ls-files ls-remote merge merge-base mv pull push rebase remote reset restore
+rev-parse rm show stash status switch tag
 ```
 
-(The wiki previously printed this from an older revision; the list above is from `git_safe.rs` @ `a3d0d57`.)
+### Allowlisted gh subcommands (`git_safe/gh.rs` @ `ce57005`)
+
+```text
+api auth browse gist issue label pr release repo run secret ssh-key variable workflow
+```
+
+`gh run` is limited to `download`, `list`, `rerun`, `view`, `watch`. Full rules: [Safe Git Execution Policy](Safe-Git-Execution-Policy).
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

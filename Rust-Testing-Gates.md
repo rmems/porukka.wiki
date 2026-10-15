@@ -1,26 +1,27 @@
 # Rust Testing Gates
 
-Two levels of gates, from `AGENTS.md` and `README.md`:
+Two levels of gates, from `AGENTS.md`, `REVIEW.md`, and `README.md`:
 
-1. **Runtime safety gates** — real-time validation of commands executed by agents, in `writ-core`: subcommand allowlisting, branch verification, path sandboxing.
-2. **Contributor quality gates** — static and dynamic checks required for code to be merge-ready.
+1. **Runtime safety gates** — real-time validation of commands executed by agents, in `writ-core`: subcommand allowlisting, force-push and WIP checks, branch verification, owner allowlist.
+2. **Contributor quality gates** — native checks run on the submitted tree before a readiness claim (checkpoints may report focused checks instead).
 
 ## Runtime safety gates
 
-The core architecture revolves around `SafeGitCommand` and `SafeGhCommand`, which gatekeep all subprocess execution:
+`SafeGitCommand` / `SafeGhCommand` in `crates/writ-core/src/git_safe/` validate argv before any subprocess runs, when commands go through `writ git-safe`, `writ gh-safe`, `writ hook`, or `writ supervisor run`:
 
 ```text
-Command received
-  → subcommand allowlist? (no → SUBCOMMAND_NOT_ALLOWED)
-  → merge operation? (yes → MERGE_BLOCKED)
-  → bare force? (yes → BARE_FORCE_PUSH)
-  → mutating? (no → execute)
-  → expected branch matches? (no → BRANCH_MISMATCH)
-  → path sandbox safe? (no → PATH_NOT_ALLOWED)
+argv
+  → mergetool?                → MERGE_BLOCKED
+  → subcommand allowlisted?   → SUBCOMMAND_NOT_ALLOWED / GH_SUBCOMMAND_NOT_ALLOWED
+  → bare force anywhere?      → BARE_FORCE_PUSH
+  → push / pull / rebase / transport / branch / checkout / write-target rules
+  → owner allowlist (gh)?     → OWNER_NOT_ALLOWED
+  → (run) dirty tree for merge|pull? → MERGE_BLOCKED
+  → (run) mutating + expected branch mismatch? → BRANCH_MISMATCH
   → execute subprocess
 ```
 
-Branch verification runs immediately before mutation to minimize TOCTOU risk. See [Safe Git Execution Policy](Safe-Git-Execution-Policy) and [Error Handling Matrix](Error-Handling-Matrix).
+`git merge` is allowlisted since #197, so there is no blanket merge rejection. Branch verification runs immediately before mutation to limit TOCTOU risk. See [Safe Git Execution Policy](Safe-Git-Execution-Policy) and [Error Handling Matrix](Error-Handling-Matrix).
 
 ## Contributor quality gates (canonical)
 
@@ -36,7 +37,7 @@ cargo test --workspace
 
 | Workflow | Jobs |
 |---|---|
-| `rust.yml` | **quality**: `cargo fmt --check` + clippy with `-D warnings` on Rust **1.97.1** (pinned, matching `rust-toolchain.toml`); **test (ubuntu-latest)** (required gate): `cargo llvm-cov --workspace` with lcov upload to Codecov; **test (macos-latest, windows-latest)** on PRs and pushes for platform parity |
+| `rust.yml` | **fmt, clippy** (`quality`): `cargo fmt --check` + `cargo clippy --workspace --all-targets -- -D warnings` on Rust **1.97.1** (pinned, matching `rust-toolchain.toml`); **test (ubuntu-latest)**: `cargo llvm-cov --workspace` with lcov upload to Codecov; **test (macos-latest / windows-latest)** after `quality`, on PRs and pushes to `main` |
 | `security.yml` | `cargo audit` (prebuilt binary via install-action, not compiled from source) and CodeQL analysis (Rust); runs on push, PR, and weekly on Monday 08:00 UTC |
 | `actionlint.yml` | Lints the workflow files themselves (#149) |
 | `release.yml` | Builds the `writ` binary for 5 targets on `v*` tags and publishes GitHub releases — see [Binary Releases](Binary-Releases) |
@@ -47,13 +48,18 @@ Coverage has one owner: `cargo llvm-cov` in `rust.yml` reporting to Codecov. The
 
 - **DeepSource**: Rust + secrets analyzers enabled (`.deepsource.toml`, #169).
 - **Codacy** config (`.codacy.yml`) documents the org quality gate's false-positive classes (agent-linter on absolute deny-by-default rules, cyclomatic complexity on coordination surfaces).
-- **Qodana removed** (2026-09-13, #155): Cloud membership expired and `qodana-rust` is Ultimate/EAP-only with no community Rust linter to downgrade to. The `qodana/` results directory is leftover report output, not an active gate.
+- **Qlty** (`.qlty/qlty.toml`) does not re-run clippy/fmt/test, which native CI owns.
+- **CodeRabbit** review config (`.coderabbit.yaml`, #214).
+- **Qodana removed** (#155) after the Cloud membership expired; the committed `qodana/` scan artifacts were deleted and re-ignored in #194.
 
 ### Workspace lints
 
 ```toml
 [workspace.lints.rust]
 unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
 ```
 
 `unsafe` Rust is forbidden workspace-wide. `unsafe_code = "deny"` is enforced at the compiler level.
@@ -61,10 +67,12 @@ unsafe_code = "deny"
 ### Targeted defense tests
 
 - **Object-ID smuggling defense** (#153): unit tests prove identity comparisons cannot be fooled by smuggled object IDs — relevant to the expected-branch and exact-base checks.
-- **Start-point ambiguity** (#173): unqualified refs existing under multiple Git DWIM namespaces fail closed.
-- **Fork PR import** (#182): `refs/pull/<n>/head` materialized into `refs/writ/import` and bound to the expected object ID before any worktree mutation.
+- **Crash-consistent registration** (#203, #224): lease-store tests under `crates/writ-core/src/lease/tests/crash/` cover interrupted allocation, identity, and recovery.
+- **CLI integration tests** in `crates/writ/tests/` (`coord_cli`, `hook_cli`, `install_skill`, `lease_cli`, `status_cli`, `watchlist_cli`, `worktree_cli`).
+- **Start-point ambiguity** (#173, deprecated create path): unqualified refs existing under multiple Git DWIM namespaces fail closed.
+- **Fork PR import** (#182, deprecated create path): `refs/pull/<n>/head` materialized into `refs/writ/import` and bound to the expected object ID before any worktree mutation.
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

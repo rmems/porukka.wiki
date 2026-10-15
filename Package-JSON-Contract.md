@@ -1,10 +1,7 @@
 # Package JSON Contract
 
 > [!NOTE]
-> This page previously mirrored `docs/json-contract.md`, which no longer exists in the
-> repo. The authoritative contract now lives in `crates/writ-core/src/contract.rs` and is
-> documented at [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol). This page
-> summarizes it for the package mirror.
+> The repo has no `docs/json-contract.md`. The contract lives in `crates/writ-core/src/contract.rs` (generic envelope) and `crates/writ-core/src/status.rs` (status v2), with the compatibility matrix in `docs/cli-contract.md`. Full write-up: [V1 JSON Contract Protocol](V1-JSON-Contract-Protocol).
 
 ## Envelope
 
@@ -15,20 +12,20 @@
 | Field | Type | Description |
 |---|---|---|
 | `ok` | boolean | `true` for success, `false` for failure |
-| `schema_version` | integer | Always `1` for this version |
-| `command` | string | Machine-readable command identifier (e.g. `worktree.create`, `cli.bootstrap`) |
+| `schema_version` | integer | `1` for the generic envelope; `2` for `cli.status` / `cli.jobs` and for selected exact-base `worktree.create` |
+| `command` | string | Machine-readable command identifier |
 | `data` | object | Command-specific payload |
 | `error` | object \| null | Structured `{code, message}` on failure; `null` on success |
 
 ## Versioning
 
-- Schema version 1 covers the cross-language CLI envelope (`SCHEMA_VERSION = 1`).
-- The exact-base worktree-create boundary has its own version (`EXACT_BASE_SCHEMA_VERSION = 2`); `writ worktree create` requires `--schema-version 2`.
-- Standard output is machine-readable JSON when `--json` is selected; diagnostics belong on stderr. Additive fields are compatible within v1; removals or semantic renames require a schema-version change.
+- `SCHEMA_VERSION = 1`, `EXACT_BASE_SCHEMA_VERSION = 2` (`contract.rs`); `STATUS_SCHEMA_VERSION = 2` (`status.rs`).
+- Additive fields are compatible within a version; removals or semantic renames require a bump.
+- Policy rejections from `git-safe` / `gh-safe` are stderr text with exit 2, not envelopes.
 
 Captured response envelopes live in `docs/examples/`.
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

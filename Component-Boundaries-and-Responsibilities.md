@@ -1,65 +1,62 @@
 # Component Boundaries & Responsibilities
 
-`writ` is a **Rust workspace**. One binary owns both layers:
+`writ` is a **Rust workspace** with one binary (`crates/writ`) over one library (`crates/writ-core`). Per `AGENTS.md` at `ce57005`, the binary owns two layers:
 
-- **Enforcement** — git worktrees, exact-base identity, path sandboxing, process supervision/timeouts, and **hard safety enforcement** (no runtime merge path, force-with-lease only, branch verification).
-- **Coordination state** *(planned, M1)* — agents, leases with path scopes, ownership, and freeze modes, in a single SQLite file derived from `git`/`gh`/disk rather than transcribed. Not implemented: today `state.rs` only *reads* `watched.json`, no writer exists, and worktree creation records no lease.
-- **Agent skill (`SKILL.md`)** — portable prompts describing when and how agents call the CLI on any platform.
+- **Coordination state** — `writ worktree register|unregister|inspect|list` and `writ hook` grant and release SQLite lease rows (`leases` + `agents`) for harness-created checkouts. `writ status` / `writ jobs` read that same store. Declared paths, messages, handoffs, and ownership transfer (`writ coord`) live in the same file — no second database. `state.rs` still only *reads* the leftover `watched.json`, which is not the status authority.
+- **Safety boundary** — checkout/branch identity, WIP preservation, force-with-lease-only pushes, explicit repository targeting, and process supervision/timeouts.
+- **Agent skill (`SKILL.md`)** — portable prompts describing when and how agents call the CLI. Guidance, not a security boundary.
 
-```text
-Agent / SKILL.md
-       |
-       | intent and operator context
-       v
-Claude Code hooks (PreToolUse, WorktreeCreate, WorktreeRemove, SubagentStart/Stop)
-       |
-       | hook JSON on stdin; exit 2 blocks, and cannot be overridden
-       v
-Rust binary: writ -> writ-core
-       |
-       | allowlisted subprocess operations
-       v
-git / gh / operating system
+## Module flow
+
+How the CLI entry points reach `writ-core` modules and the shared store (from `crates/writ/src/*.rs` and `crates/writ-core/src/lib.rs`):
+
+```mermaid
+flowchart LR
+  H["Harness creates checkout"] --> REG["writ worktree register"]
+  HK["writ hook"] --> REG
+  REG --> CR["checkout: CheckoutRegistry"]
+  CR --> LS["lease: LeaseStore"]
+  CO["writ coord"] --> CM["coord: claims and messages"]
+  CM --> LS
+  LS --> DB["leases.db SQLite"]
+  ST["writ status and jobs"] -->|"read only"| DB
+  WL["writ watchlist"] -->|"read only"| DB
+  GS["writ git-safe and gh-safe"] --> POL["git_safe policy"]
+  HK --> POL
+  SV["writ supervisor run"] --> POL
+  POL --> SUB["git and gh subprocess"]
 ```
 
-## Layer table
+`writ hook` also writes the `agents` table on `SubagentStart` / `SubagentStop`. `writ supervisor run` additionally spawns arbitrary host commands under the [timeout policy](Process-Supervision); only direct `git`/`gh` invocations go through the policy checks.
 
-| Layer | Responsibilities |
-|---|---|
-| Agent skill | Describe when to discover work, spawn subagents, and report results. The installed companion `babysit-pr` skill handles interactive PR monitoring. Prompt content is portable guidance, not a security boundary. |
-| Rust core and CLI | Today: resolve sandboxed paths, supervise child processes, verify branches, and reject unsafe git/GitHub operations. Planned *(M1)*: verify worktrees it did not create, and hold lease state. |
-| External tools | Runtime `git` and `gh` operations are selected and validated by Rust. A host GitHub connector may perform only the separately authorized primary-agent one-shot merge. The OS supplies filesystem and process primitives. |
+## Responsibility split
 
-**Why enforce at the hook boundary?** A tool that must be *called* to help is advisory: an agent that does not call it is unconstrained. As a `PreToolUse` hook, enforcement applies to the agent's own commands whether or not the agent cooperates, and a blocking exit cannot be overridden by another hook. Hard stops live in Rust, at the binary boundary, so a malformed prompt cannot bypass them.
+| Layer | Owns | Does not own |
+|---|---|---|
+| Harness (Cursor, Claude Code, Codex, `git worktree add`) | Worker spawn, checkout creation and placement, physical cleanup, writable assignment | Shared coordination state |
+| `writ` / `writ-core` | Registering existing checkouts, lease rows, agent registry, declared paths, messages, handoffs, status views, local integrity checks, bounded process execution | Task assignment, checkout placement, remote merge permission, cross-host transport |
+| GitHub | Remote source, PRs, reviews, checks, repository rules, protected-branch merges | Local coordination |
+| Installed companion `babysit-pr` skill | Interactive PR monitoring and feedback triage | Merge authorization |
+| Linear (optional) | Task tracking for maintainers who use it | Anything writ requires |
+
+## Optional hook boundary
+
+Installed hooks apply the same checks to recognized host events and commands; an exit-2 rejection cannot be overridden by another hook's allow. They do not recursively inspect arbitrary scripts or opaque API payloads, and a host may use its authorized native workflow without installing them. See [Hook Dispatcher (Phase 1)](Hook-Dispatcher-Phase-1).
 
 ## Source ownership
 
-### Rust
+- `crates/writ-core/` is the reusable library and source of truth for checkouts, leases, coordination, process execution, paths, and safety policy. Keep checks here, not only in the CLI parser.
+- `crates/writ/` parses arguments, calls `writ-core`, emits human or JSON output, and maps policy failures to exit code 2.
+- Git is invoked as a subprocess, never through libgit2.
+- New local mutations need tests for their actual branch, path, and WIP risks; remote-only operations need no local branch gate.
 
-Rust code lives in `crates/`:
+## Retired designs
 
-- `crates/writ-core/` is the reusable library and source of truth for worktrees, state, process execution, paths, and safety policy.
-- `crates/writ/` is the `writ` command-line adapter. It parses arguments, calls `writ-core`, emits human or JSON output, and maps policy failures to exit code 2.
-
-Keep security boundaries in `writ-core`, not only in the CLI parser. Git must be invoked as a subprocess rather than through libgit2. New mutating commands require branch verification and path-sandbox tests.
-
-### Agent skill
-
-The installable `SKILL.md` owns platform-facing prompts and command guidance. It may adapt spawning instructions to a host platform, but it must preserve the same safety invariants and call the `writ`/Rust boundary for mutating work instead of bypassing it. The only exception is the primary agent's explicitly authorized one-shot merge through the host connector; that path remains unavailable to the runtime and workers.
-
-### Retired: Python orchestration layer
-
-The Python orchestrator (`worktrees_hives`) was removed in v0.2.0 (#144) per ADR 0001 — a second control plane owning workflow, job state, or direct `git`/`gh` mutation could diverge from Rust policy. The retired pages are kept as history: [Python Orchestrator Runtime](Python-Orchestrator-Runtime), [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture), [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge), [Python Testing Suite](Python-Testing-Suite).
-
-## Enforcement layers
-
-These guardrails are enforced at multiple layers:
-
-1. **Agent skill (`SKILL.md`) and companion skill:** Portable operator guidance and prompt templates. Neither is a security boundary.
-2. **Rust core (`writ-core`):** Hard enforcement. Rejects unsafe git/GitHub operations, including runtime merge paths, at the process boundary. Authoritative safety layer for the product runtime.
-3. **Interactive host connector:** The only agent-side one-shot merge path, gated by the current human instruction and live preflight (see [Absolute Safety Guardrails](Absolute-Safety-Guardrails)); it is not exposed to workers or the unattended runtime.
+- **Managed worktree lifecycle** (writ creates/removes worktrees under `WRIT_WORKTREE_BASE`) — retired by #199 (RM-1711); commands remain as deprecated compatibility paths. See [Rust Worktree Management](Rust-Worktree-Management).
+- **Runtime no-merge boundary and one-shot merge protocol** — retired by #197 and #221. See [Absolute Safety Guardrails](Absolute-Safety-Guardrails).
+- **Python orchestration layer** — removed in v0.2.0 (#144): [Python Orchestrator Runtime](Python-Orchestrator-Runtime), [Python/Rust Hybrid Architecture](Python-Rust-Hybrid-Architecture), [Python-Rust Subprocess Bridge](Python-Rust-Subprocess-Bridge), [Python Testing Suite](Python-Testing-Suite).
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

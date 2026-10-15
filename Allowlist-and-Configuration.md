@@ -1,58 +1,60 @@
 # Allowlist & Configuration
 
-The **Allowlist & Configuration** system is the primary security boundary for controlling repository access and agent behavior. Agents operate only within authorized scopes and adhere to strict safety invariants such as never-merge and constrained force-pushing. Hard enforcement lives in `writ-core`; the skill layer carries only portable guidance.
+Writ's GitHub helpers check explicit repository targets against an **operator-configured owner allowlist** (`crates/writ-core/src/owners.rs`). GitHub permissions still authorize the remote action; the allowlist only stops writ helpers from targeting owners the operator did not configure.
 
-## Repository access control (owner allowlist)
+> [!NOTE]
+> The earlier wiki warned that `WRIT_ALLOWED_OWNERS` had no reader under `crates/`. That is no longer true: enforcement landed in `writ-core` (#191, [#146](https://github.com/rmems/writ/issues/146)) and the hook dispatcher honours the CLI `--allowed-owners` value (#196).
 
-Access to GitHub repositories is intended to be controlled by a configured owner allowlist, deny-by-default.
+## Configuring owners
 
-- **Environment variable:** `WRIT_ALLOWED_OWNERS` accepts a comma-separated list of authorized GitHub owners (e.g. `acme,example-org`).
-- **Deny-by-default:** an empty allowlist denies multi-owner discovery/scheduling rather than permitting it. There is no built-in default org; operators supply the owners they manage.
+| Source | Notes |
+|---|---|
+| `--allowed-owners acme,example-org` | Global CLI flag; overrides the env vars when present. An empty value still denies |
+| `WRIT_ALLOWED_OWNERS=acme,example-org` | Comma-separated |
+| `WH_ALLOWED_OWNERS` | Legacy fallback |
+| Explicit owners at the library API | Per-call lists |
 
-> [!WARNING]
-> **`WRIT_ALLOWED_OWNERS` has no reader anywhere under `crates/`.** It was enforced in
-> the Python layer this repository removed (#144), so owner scoping is presently a stated
-> requirement with **no code behind it**. Do not rely on it as an access control. Treat it
-> as an operator policy until [#146](https://github.com/rmems/writ/issues/146) lands.
+There is no built-in default organization. An empty or unset list **denies** owner-taking operations rather than permitting them.
 
-## Hard safety invariants (enforced in Rust)
+## What is checked
 
-Certain operational rules are non-negotiable and enforced at the Rust core level (`writ-core`) so a malformed prompt or orchestrator bug cannot bypass them.
+| Surface | Check |
+|---|---|
+| `gh-safe` / hook / supervised `gh` | `-R` / `--repo` in any pflag spelling, `GH_REPO`, `repo clone` targets, and literal owners in `gh api` paths (`repos/OWNER/REPO/…`, `orgs/OWNER/repos`, `users/OWNER/repos`, including `api.github.com` URLs) |
+| `worktree create` (deprecated) | The `owner` argument |
+| `coord` verbs | The job `OWNER` (and `--to-owner` for `send`); `coord list` needs a non-empty list |
+| `lease inspect` / `reconcile` | The `OWNER` argument |
+| `watchlist check` / `check-all` | Disallowed owners are filtered before probing; denials become `github:owner_not_allowed:<repo>` residuals |
 
-### The never-merge policy
+Owners hidden in placeholder expansion, GraphQL node IDs, opaque request bodies, or other API endpoint families are **outside** the inference. URL scheme and DNS hostname matching are case-insensitive; ports, userinfo, and a trailing dot do not hide the host; malformed HTTP authorities are rejected. Comparison uses the same normalization as `github_repo_slugs_match`, so `Acme/Repo` and `github.com/acme/repo` agree. Host MCP calls are not covered.
 
-Agents are strictly prohibited from merging pull requests. Blocked at the process boundary:
+Failures are `OWNER_NOT_ALLOWED` (exit 2).
 
-- **Blocked CLI commands:** `gh pr merge`, `gh pr merge --auto`, `git merge`, `git mergetool`.
-- **Blocked API endpoints:** REST `PUT /repos/.../merge` and GraphQL `mergePullRequest`.
-- The `gh api` command is entirely excluded from the allowlist to prevent bypassing gates via REST/GraphQL merge endpoints.
+## Local integrity rules (summary)
 
-The **only** merge path is the primary interactive agent's human-authorized one-shot merge through the host connector, under the [protocol](Absolute-Safety-Guardrails#human-authorized-one-shot-merge-protocol) in `AGENTS.md`. Editing policy, approving code changes, or asking an agent to monitor a PR does not authorize a merge.
-
-### Git mutation restrictions
-
-| Category | Permitted | Forbidden |
+| Category | Admitted | Rejected |
 |---|---|---|
-| **Pushing** | `git push --force-with-lease` (own branch only) | `git push --force`, `git push -f` |
-| **Pulling** | `git pull --rebase`, `git pull --ff-only` | Standard merge-style `git pull` |
-| **History** | Rebasing feature branches | Any automated merge commits |
+| Pushing | `--force-with-lease` | bare `--force` / `-f`, `+refspec`, `--mirror`, `--delete`, `--prune`, `--all` |
+| Pulling | `--rebase`, `--ff-only` | merge-style `pull` |
+| Local integration | `merge` / `cherry-pick` / `rebase` into the assigned branch with a clean tree | `merge` / `pull` over uncommitted work; `mergetool` |
+| Remote PR actions | `gh pr merge`, `ready`, `update-branch`, reviews (GitHub decides) | `gh pr checkout`; `pr merge/close` that deletes the local branch |
 
-The allowlist also scans for combined short clusters (e.g. `git push -fu`), force-push refspecs prefixed with `+` (e.g. `git push origin +main`), and the `--mirror` flag.
+Details: [Safe Git Execution Policy](Safe-Git-Execution-Policy).
 
-## Operational configuration
+## Other configuration
 
 | Purpose | Default | Override |
 |---|---|---|
-| Worktree root | platform user-data `writ/worktrees` | `WRIT_WORKTREE_BASE`, else legacy `WH_WORKTREE_BASE` |
-| Job worktree | `{worktree root}/{owner}/{repo}/{job_id}` | Derived only; must remain sandboxed |
-| Watched state | platform user-data `writ/watched.json` | `WRIT_STATE_PATH`, else legacy `WH_STATE_PATH` |
+| Lease store | platform user-data `writ/leases.db` | `WRIT_LEASE_PATH` |
+| Watched state (legacy reader) | platform user-data `writ/watched.json` | `WRIT_STATE_PATH`, else `WH_STATE_PATH` |
+| Deprecated managed-worktree root | platform user-data `writ/worktrees` | `WRIT_WORKTREE_BASE`, else `WH_WORKTREE_BASE` |
 | Rust binary | `writ` on `PATH` | `WRIT_BIN` |
+| Supervisor timeouts | see [Process Supervision](Process-Supervision) | `WRIT_SUPERVISOR_*` |
+| Attribution identity | `writ agent` | `WRIT_AGENT_ID`, `WRIT_ATTRIBUTION`, and others — see [Agent Attribution Logging](Agent-Attribution-Logging) |
 
-If the new `writ` data root is absent and a pre-rename `worktrees-hives` root still exists, the path resolver keeps using the legacy root so an upgrade does not hide existing state. That is a read/fallback, not an automatic directory move.
-
-See [Runtime Paths & Data Dirs](Runtime-Paths-and-Data-Dirs) for the full resolution rules.
+See [Runtime Paths & Data Dirs](Runtime-Paths-and-Data-Dirs).
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

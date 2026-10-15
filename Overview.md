@@ -1,20 +1,16 @@
 # Overview
 
-Hub map for **writ** v0.2.0: a Rust safety core for coding-agent fleets — isolated git worktrees, `git`/`gh` mutation allowlists, path sandboxing, process containment, and **no runtime merge path at all**. Never auto-merges.
+Hub map for **writ** at main @ `ce57005` (version 0.2.0): a Rust-first, provider-neutral coordination layer for parallel coding agents. Harnesses own workers and checkouts; `writ` owns shared same-host coordination state (leases, agents, declared paths, messages, handoffs), collaboration status, bounded process supervision, and opt-in local integrity helpers.
 
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/writ |
-| **Package tip** | `a3d0d57` (v0.2.0) |
+| **Package tip** | `ce57005` (version 0.2.0 in `Cargo.toml`) |
 | **Toolchain** | Rust 1.97.1 (pinned in `rust-toolchain.toml`) |
 | **License** | Apache-2.0 |
 
 > [!IMPORTANT]
-> **Renamed and re-architected.** The project was previously `worktree-hive` (binary `wh`)
-> with a Python orchestration layer. The rename to `writ` (#145) and removal of the
-> Python layer (#144) landed in v0.2.0; v1 is **Rust-only** per
-> [ADR 0001](ADR-0001-Rust-Only-V1-Runtime). Python-era pages are kept under
-> [Retired](#retired-python-era--kept-as-history) and marked as history.
+> Since the previous refresh (`a3d0d57`), the managed worktree lifecycle was retired in favour of harness-owned checkouts (#199), the runtime no-merge gate was replaced by "GitHub decides remote permissions" (#197, #221), and mandatory tracker/checkpoint gates were removed (#215, #221). See [Home](Home) for the full list.
 
 ## Start here
 
@@ -22,26 +18,26 @@ Hub map for **writ** v0.2.0: a Rust safety core for coding-agent fleets — isol
 - [Introduction & Project Scope](Introduction-and-Project-Scope)
 - [Setup and Installation](Setup-and-Installation)
 - [Commands Reference](Commands-Reference)
-- [Allowlist & Configuration](Allowlist-and-Configuration)
 - [Component Boundaries & Responsibilities](Component-Boundaries-and-Responsibilities)
-- [Absolute Safety Guardrails](Absolute-Safety-Guardrails)
-- [Path Sandboxing & Isolation](Path-Sandboxing-and-Isolation)
+- [Lease Store & Crash Recovery](Lease-Store-and-Crash-Recovery)
+- [Coordination Claims & Handoff](Coordination-Claims-and-Handoff)
 - [Safe Git Execution Policy](Safe-Git-Execution-Policy)
 
 ## Mission
 
-Rust-only enforcement: one binary (`writ` over `writ-core`) admits writes to isolated worktrees and rejects unsafe git/GitHub operations at the process boundary. Coordination (issue → worktree → PR → merge-ready) is host procedure in `SKILL.md`, enforced only where commands are routed through `writ`. A human still merges — the runtime exposes no merge path, auto-merge, or merge queue.
+Give parallel workers a shared memory and message bus that no harness provides: who owns which task, branch, and checkout; which paths each intends to touch; who is blocked on whom; and how to hand work off without losing WIP. Pauses, timeouts, and stale leases are handoff events, never permission to seize a live checkout or erase changes.
 
 ## Architecture at a glance
 
 | Layer | Owns | Does not own |
 |---|---|---|
-| **Agent skill (`SKILL.md`)** | Portable procedure: discover, spawn workers, issue → PR, never merge | Policy enforcement |
-| **Rust core (`writ-core`) + CLI (`writ`)** | Exact-base worktrees, path sandbox, git/gh allowlists, process supervision, no-merge hard stops | Which agent does what |
-| **Hook dispatcher (Phase 1)** | `PreToolUse` / `WorktreeCreate` / `WorktreeRemove` admission into the same Rust boundary; exit 2 blocks | Unbypassable enforcement in all flows (planned M1) |
-| **git, gh, OS** | Version control, GitHub, process primitives | Policy |
+| **Harness** (Cursor, Claude Code, Codex, `git worktree add`) | Worker spawn, checkout creation/placement/deletion, task assignment | Shared coordination state |
+| **Coordination state** (`writ-core`, same-host SQLite `leases.db`) | Leases, agent registry, declared paths, overlap/help/handoff messages, status | Cross-host transport, scheduling |
+| **Local integrity helpers** (`git-safe`, `gh-safe`, `supervisor`, optional hooks) | Branch identity, WIP preservation, force-with-lease-only pushes, explicit repository targeting, process containment | Remote merge permissions |
+| **GitHub** | Source, PRs, reviews, checks, protected-branch merges | Local coordination |
+| **Linear** (optional) | Task tracking when the operator uses it | Anything writ requires |
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

@@ -1,24 +1,35 @@
 # Durable Job State Tracking
 
-Job state in `writ` is deliberately thin today — and honestly documented as such in `AGENTS.md`.
+Durable job state lives in **one SQLite lease store** (`leases.db`) shared by processes on the same host. Every status surface is a view of it. See [Lease Store & Crash Recovery](Lease-Store-and-Crash-Recovery) for the schema.
 
-## What exists
+## What exists at `ce57005`
 
-- **`watched.json` (read-only).** `state.rs` only *reads* `~/.local/share/writ/watched.json` (overridable with `WRIT_STATE_PATH`, legacy `WH_STATE_PATH` if unset). **No writer exists.** Nothing in this repository writes the file; `writ status` / `writ jobs` show its contents (usually empty) per the [Status Schema](Status-Schema).
-- **`leases.db` (skeleton).** Phase 1 hook admission uses a minimal SQLite lease store (`crates/writ-core/src/lease.rs`): `WorktreeCreate` writes a row; `WorktreeRemove` releases it without deleting the identity, so verified reclaim can prove ownership. Budget columns are reserved and nullable — **not enforced**. This is the M1 seed for coordination state, not the full store.
+| Surface | Role |
+|---|---|
+| `leases` rows | Who owns which `(owner, repo, job)` checkout and branch, with crash-consistent allocation states (#203) |
+| `agents` rows | Agent registry from `SubagentStart` / `SubagentStop` hooks |
+| `coord_claims` / `coord_messages` | Declared paths, intent, pause, help, dependency, blocker, handoff, ack ([Coordination Claims & Handoff](Coordination-Claims-and-Handoff)) |
+| `writ status` / `writ jobs` | Stable JSON v2 snapshot of leases + agents (#201). Missing store = empty view, not created. See [Status Schema](Status-Schema) |
+| `writ worktree list` | Active registrations (opens the store writable) |
+| `writ watchlist` | Collaboration view with optional coord and live GitHub overlays (#200). See [Active Job Watchlist](Active-Job-Watchlist) |
 
-## What does not exist (planned)
+Status maps lease `mode` to `collaboration_state` (`WRITER_LOCKED` → `running`, `NEEDS_HUMAN` → `waiting`, `REVIEW_ONLY` → `paused`, `BLOCKED` → `conflicted`, `MERGE_READY` → `ready_for_integration`, `UNASSIGNED` → `unassigned`). `process_state` and `ci_class` serialize as `unknown` for lease-backed rows; status never invents process or CI outcomes.
 
-- A job-state writer, agent registry, lease budgets (#167), or the M3/M4 cross-repo lease/state + MCP store. See [#1](https://github.com/rmems/writ/issues/1) for the product epic and [#124](https://github.com/rmems/writ/issues/124) for the current phase.
+## Leftovers
+
+- **`watched.json`** — `state.rs` still only *reads* it (`WRIT_STATE_PATH`, else `WH_STATE_PATH`). It is superseded by the lease store, has no writer, and is **not** the status authority.
+
+## Not implemented
+
+- Lease budget enforcement ([#167](https://github.com/rmems/writ/issues/167)); budget columns are reserved.
+- Cross-host coordination.
+- Populating status's `declared_paths` / `handoff` / `blocker` / `agent_id` fields from coord tables (they are `null` today).
 
 ## Retired
 
-The Python-era split (`watchlist.json` vs `watched.json`, `Watchlist`/`ClaimManager` Python classes) was removed with the Python orchestration layer (#144). There is no Python state store in the current tree.
-
-> [!NOTE]
-> Do not treat `watched.json` as a writer API. The planned durable store is SQLite leases, not a new JSON path.
+The Python-era split (`watchlist.json` vs `watched.json`, `Watchlist` / `ClaimManager` classes) was removed with the Python layer (#144).
 
 ---
 
-*Last updated: 2026-09-16*
-*Refreshed by: KAI — wiki refresh for writ v0.2.0 (main @ `a3d0d57`)*
+*Last updated: 2026-10-14*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*
