@@ -47,6 +47,12 @@ Progress ticks go to stderr only, e.g. `supervisor: active=1/2 elapsed=12s idle=
 
 Timeout residuals never count toward a fix cap (`counts_toward_fix_cap` is always `false`).
 
+## Child exit detection (Unix)
+
+`wait_for_unreaped_exit` watches for the child to exit without reaping it, so the leader PID and process group stay reserved until drain and containment finish. On Linux it first opens a `pidfd` (`rustix::process::pidfd_open`) and waits for it to become readable through tokio's `AsyncFd`, which sees the exit even when the host masks `SIGCHLD`. If the kernel lacks pidfd or the descriptor is denied, it falls back to waiting on the child signal; `observe_child_exit` then checks status with `waitid(P_PID, …, WEXITED | WNOHANG | WNOWAIT)`.
+
+Since [#231](https://github.com/rmems/writ/pull/231) ([`25c86ad`](https://github.com/rmems/writ/commit/25c86ad)), the pidfd is wrapped with the `unsafe` `AsyncFd::register` instead of `AsyncFd::new`, which tokio deprecated as unsound without I/O safety (the deprecation made `-D warnings` clippy fail on the tokio bump). The `SAFETY` note says the `OwnedFd` from `pidfd_open` is valid and owned only by the `AsyncFd`. The lockfile moved tokio from 1.53.2 to 1.54.1 so `register` exists. See [Rust Testing Gates](Rust-Testing-Gates#workspace-lints).
+
 ## Policy on supervised commands
 
 Direct `git` / `gh` children go through the [Safe Git Execution Policy](Safe-Git-Execution-Policy) checks before spawn; local merge/pull WIP checks run after permit acquisition, then the expected branch. Host scripts and interpreters can be supervised, but their nested commands and opaque API payloads are not recursively inspected.
@@ -57,5 +63,5 @@ Human mode: child exit code, `124` on timeout/kill, `1` on spawn failure. JSON m
 
 ---
 
-*Last updated: 2026-10-14*
+*Last updated: 2026-10-26 by Wiki Keeper (Grok Bot), from main @ `25c86ad` (#231).*
 *Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*

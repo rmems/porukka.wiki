@@ -12,7 +12,7 @@ GitHub stays the authority for source, PRs, reviews, checks, and protected-branc
 | | |
 |--|--|
 | **Version** | 0.2.0 (`Cargo.toml`; no newer tag) |
-| **Tip (main)** | `ce57005` |
+| **Tip (main)** | [`25c86ad`](https://github.com/rmems/writ/commit/25c86ad) (2026-10-25, [#231](https://github.com/rmems/writ/pull/231): Linux pidfd registered with `AsyncFd::register`, tokio 1.54.1; see [Process Supervision](Process-Supervision#child-exit-detection-unix)). Other pages were last checked at `ce57005`; the only other main commit since is [#230](https://github.com/rmems/writ/pull/230), a GitHub Actions version bump. |
 | **Toolchain** | Rust 1.97.1 (`rust-toolchain.toml`) |
 | **License** | Apache-2.0 |
 | **Repo** | https://github.com/rmems/writ |
@@ -117,5 +117,5 @@ Helpers and hooks are **opt-in**. They do not recursively inspect host scripts o
 
 ---
 
-*Last updated: 2026-10-14*
-*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*
+*Last updated: 2026-10-26*
+*Refreshed by: Wiki Keeper (Grok Bot) — main @ `25c86ad` (Process Supervision and Rust Testing Gates for #231; other pages at `ce57005`)*

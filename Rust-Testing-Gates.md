@@ -62,7 +62,7 @@ unsafe_code = "deny"
 all = { level = "warn", priority = -1 }
 ```
 
-`unsafe` Rust is forbidden workspace-wide. `unsafe_code = "deny"` is enforced at the compiler level.
+`unsafe_code = "deny"` makes any `unsafe` a compile error unless the item opts out with `#[allow(unsafe_code)]`. At main @ [`25c86ad`](https://github.com/rmems/writ/commit/25c86ad) the only opt-outs are three audited Unix functions in `crates/writ-core/src/supervisor.rs`, each with a `SAFETY` comment: `observe_child_exit` (`libc::waitid` with `WNOWAIT`), `signal_process_group` (`libc::kill` to the process group), and, on Linux, `child_exit_fd` (`AsyncFd::register` on a `pidfd`, since [#231](https://github.com/rmems/writ/pull/231)). The `register` line carries a `nosemgrep` marker so Codacy's Opengrep "Avoid Unsafe Usage" pattern does not flag it.
 
 ### Targeted defense tests
 
