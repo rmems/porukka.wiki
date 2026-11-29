@@ -54,4 +54,9 @@ Every verb checks the owner allowlist: `list` requires a non-empty allowlist (di
 ---
 
 *Last updated: 2026-10-14*
-*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*
+
+## Declared scope and ownership in status
+
+The `writ` CLI now compares the paths declared in a claim with the actual checkout changes at handoff. Status v2 surfaces ownership and blocker information from coordination claims and messages. Scope drift is an advisory coordination signal. Lease conflicts and shared-store integrity failures still follow the fail-closed rules in the safety model. The GitHub repository is `porukka`; the executable and existing Devin index use `writ`.
+
+[docs/cli-contract.md](https://github.com/rmems/porukka/blob/14e11541fad7a2e79acafee4d585ee6e4dae632e/docs/cli-contract.md) | [docs/status-schema.md](https://github.com/rmems/porukka/blob/14e11541fad7a2e79acafee4d585ee6e4dae632e/docs/status-schema.md) | [docs/safety-model.md](https://github.com/rmems/porukka/blob/14e11541fad7a2e79acafee4d585ee6e4dae632e/docs/safety-model.md)

@@ -2,7 +2,6 @@
 
 ![Banner](images/banner.jpg)
 
-
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/writ?branch=main)
 
 A **Rust-first, provider-neutral coordination layer for parallel coding agents**. Harnesses (Cursor, Claude Code, Codex, plain `git worktree add`) spawn workers and create their checkouts; `writ` records who owns which task, branch, and checkout in a shared same-host SQLite store, lets workers declare paths and exchange intent/help/handoff messages, and supplies bounded process supervision plus local integrity helpers for `git` and `gh`.
@@ -12,11 +11,11 @@ GitHub stays the authority for source, PRs, reviews, checks, and protected-branc
 | | |
 |--|--|
 | **Version** | 0.2.0 (`Cargo.toml`; no newer tag) |
-| **Tip (main)** | [`25c86ad`](https://github.com/rmems/writ/commit/25c86ad) (2026-10-25, [#231](https://github.com/rmems/writ/pull/231): Linux pidfd registered with `AsyncFd::register`, tokio 1.54.1; see [Process Supervision](Process-Supervision#child-exit-detection-unix)). Other pages were last checked at `ce57005`; the only other main commit since is [#230](https://github.com/rmems/writ/pull/230), a GitHub Actions version bump. |
+| **Tip (main)** | [`25c86ad`](https://github.com/rmems/porukka/commit/25c86ad) (2026-10-25, [#231](https://github.com/rmems/porukka/pull/231): Linux pidfd registered with `AsyncFd::register`, tokio 1.54.1; see [Process Supervision](Process-Supervision#child-exit-detection-unix)). Other pages were last checked at `ce57005`; the only other main commit since is [#230](https://github.com/rmems/porukka/pull/230), a GitHub Actions version bump. |
 | **Toolchain** | Rust 1.97.1 (`rust-toolchain.toml`) |
 | **License** | Apache-2.0 |
-| **Repo** | https://github.com/rmems/writ |
-| **Live wiki** | https://github.com/rmems/writ/wiki |
+| **Repo** | https://github.com/rmems/porukka |
+| **Live wiki** | https://github.com/rmems/porukka/wiki |
 
 > [!IMPORTANT]
 > **The architecture changed since the v0.2.0 wiki (main @ `a3d0d57`).**
@@ -118,4 +117,11 @@ Helpers and hooks are **opt-in**. They do not recursively inspect host scripts o
 ---
 
 *Last updated: 2026-10-26*
-*Refreshed by: Wiki Keeper (Grok Bot) — main @ `25c86ad` (Process Supervision and Rust Testing Gates for #231; other pages at `ce57005`)*
+
+## Latest documentation refresh
+
+- [Declared scope and ownership in status](Coordination-Claims-and-Handoff#declared-scope-and-ownership-in-status)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/writ?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/porukka/tree/14e11541fad7a2e79acafee4d585ee6e4dae632e)
+
+*Wiki updates by Codex (OpenAI).*

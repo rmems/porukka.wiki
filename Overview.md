@@ -4,7 +4,7 @@ Hub map for **writ** at main @ `ce57005` (version 0.2.0): a Rust-first, provider
 
 | | |
 |--|--|
-| **Repo** | https://github.com/rmems/writ |
+| **Repo** | https://github.com/rmems/porukka |
 | **Package tip** | `ce57005` (version 0.2.0 in `Cargo.toml`) |
 | **Toolchain** | Rust 1.97.1 (pinned in `rust-toolchain.toml`) |
 | **License** | Apache-2.0 |
@@ -40,4 +40,3 @@ Give parallel workers a shared memory and message bus that no harness provides: 
 ---
 
 *Last updated: 2026-10-14*
-*Refreshed by: Wiki Keeper (Grok Bot) — main @ `ce57005`*
